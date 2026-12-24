@@ -18,6 +18,8 @@ class CustomCarCard extends StatelessWidget {
     required this.price,
     required this.onTap,
     required this.itemId,
+    this.condition,
+    this.typeIconAsset = "assets/svgs/car_status.svg",
   });
 
   final String image;
@@ -27,6 +29,12 @@ class CustomCarCard extends StatelessWidget {
   final String price;
   final Function() onTap;
   final String itemId;
+
+  /// Condition saved with the favorite; defaults to [type].
+  final String? condition;
+
+  /// Icon of the [type] row (condition by default, a star for ratings).
+  final String typeIconAsset;
 
   @override
   Widget build(BuildContext context) {
@@ -87,7 +95,7 @@ class CustomCarCard extends StatelessWidget {
                     child: CustomFavoriteButton(
                       itemId: itemId,
                       name: title,
-                      condition: type,
+                      condition: condition ?? type,
                       dealershipName: location,
                       price: int.tryParse(price) ?? 0,
                       imageUrl: image,
@@ -129,7 +137,7 @@ class CustomCarCard extends StatelessWidget {
                         children: [
                           // Type Icon
                           SvgPicture.asset(
-                            "assets/svgs/car_status.svg",
+                            typeIconAsset,
                             colorFilter: const .mode(Color(0xff767676), .srcIn),
                             width: 14.w,
                           ),

@@ -8,7 +8,7 @@ import '../../../../core/widgets/custom_grid_view_loading.dart';
 import '../../../../core/widgets/error_screen.dart';
 import '../../manager/car_brand_state.dart';
 import '../widgets/car_brand_grid_view.dart';
-import '../widgets/no_cars_available.dart';
+import '../../../../core/widgets/no_cars_available.dart';
 
 class CarBrandScreen extends StatelessWidget {
   const CarBrandScreen({super.key, required this.brandName});
@@ -39,7 +39,7 @@ class CarBrandScreen extends StatelessWidget {
                       //
                       success: (carBrandsList) {
                         if (carBrandsList.isEmpty) {
-                          return NoCarsAvailable();
+                          return const NoCarsAvailable();
                         }
                         return CarBrandGridView(
                           brandName: brandName,

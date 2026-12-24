@@ -20,6 +20,10 @@ import 'package:carzo/features/car_showrooms/manager/car_showrooms_cubit.dart';
 import 'package:carzo/features/car_showrooms/manager/showroom_cars_cubit.dart';
 import 'package:carzo/features/car_showrooms/presentation/screens/car_showrooms_screen.dart';
 import 'package:carzo/features/car_showrooms/presentation/screens/showroom_details_screen.dart';
+import 'package:carzo/features/service_companies/data/models/company_type.dart';
+import 'package:carzo/features/service_companies/manager/service_companies_cubit.dart';
+import 'package:carzo/features/service_companies/presentation/screens/company_details_screen.dart';
+import 'package:carzo/features/service_companies/presentation/screens/service_companies_screen.dart';
 import 'package:carzo/features/notification/presentation/screens/notification_screen.dart';
 import 'package:carzo/features/recommend_for_you/manager/all_cars_cubit.dart';
 import 'package:carzo/features/recommend_for_you/presentation/screens/recommend_for_you_screen.dart';
@@ -185,6 +189,25 @@ class AppRouter {
             create: (context) =>
                 getIt<ShowroomCarsCubit>()..emitShowroomCars(showroom.id),
             child: ShowroomDetailsScreen(showroom: showroom),
+          ),
+        );
+
+      /// ServiceCompaniesScreen (arguments: which CompanyType list)
+      case Routes.serviceCompaniesScreen:
+        final type = settings.arguments as CompanyType;
+        return MaterialPageRoute(
+          builder: (_) => BlocProvider<ServiceCompaniesCubit>(
+            create: (context) =>
+                getIt<ServiceCompaniesCubit>()..emitCompanies(type),
+            child: ServiceCompaniesScreen(type: type),
+          ),
+        );
+
+      /// CompanyDetailsScreen (arguments: CompanyDetailsArgs)
+      case Routes.companyDetailsScreen:
+        return MaterialPageRoute(
+          builder: (_) => CompanyDetailsScreen(
+            args: settings.arguments as CompanyDetailsArgs,
           ),
         );
 

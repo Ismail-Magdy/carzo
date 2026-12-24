@@ -35,7 +35,15 @@ class DioFactory {
   }
 
   static void setTokenIntoHeaderAfterLogin(String token) {
-    dio?.options.headers = {"Authorization": "Bearer $token"};
+    dio?.options.headers = {
+      "Accept": "application/json",
+      "Authorization": "Bearer $token",
+    };
+  }
+
+  /// Drops the token after logout, so later requests are anonymous.
+  static void removeTokenFromHeader() {
+    dio?.options.headers = {"Accept": "application/json"};
   }
 
   static void addDioInterceptor() {

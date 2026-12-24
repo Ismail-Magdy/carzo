@@ -7,8 +7,11 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class CarzoApp extends StatelessWidget {
-  const CarzoApp({super.key, required this.appRouter});
+  const CarzoApp({super.key, required this.appRouter, this.isLoggedIn = false});
   final AppRouter appRouter;
+
+  /// Logged-in users start on Home; everyone else on Get Started.
+  final bool isLoggedIn;
 
   @override
   Widget build(BuildContext context) {
@@ -26,7 +29,9 @@ class CarzoApp extends StatelessWidget {
             debugShowCheckedModeBanner: false,
             theme: ThemeData(fontFamily: "Poppins"),
             onGenerateRoute: appRouter.generateRoute,
-            initialRoute: Routes.getStartedScreen,
+            initialRoute: isLoggedIn
+                ? Routes.rootScreen
+                : Routes.getStartedScreen,
           ),
         ),
       ),

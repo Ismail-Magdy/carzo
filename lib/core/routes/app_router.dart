@@ -36,7 +36,8 @@ import 'package:carzo/features/recommend_for_you/presentation/screens/recommend_
 import 'package:carzo/features/root/presentation/screens/root_screen.dart';
 import 'package:carzo/features/sign_up/manager/sign_up_cubit.dart';
 import 'package:carzo/features/sign_up/presentation/screens/sign_up_screen.dart';
-import 'package:carzo/features/user/user_screen.dart';
+import 'package:carzo/features/user/presentation/screens/user_screen.dart';
+import 'package:carzo/features/user/presentation/screens/privacy_policy_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../features/car_brand/manager/car_brand_cubit.dart';
@@ -247,6 +248,10 @@ class AppRouter {
             child: const HelpSupportChatScreen(),
           ),
         );
+
+      /// PrivacyPolicyScreen
+      case Routes.privacyPolicyScreen:
+        return MaterialPageRoute(builder: (_) => const PrivacyPolicyScreen());
 
       /// Default Case
       default:

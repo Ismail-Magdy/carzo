@@ -1,5 +1,6 @@
 import 'package:carzo/carzo_app.dart';
 import 'package:carzo/core/di/dependency_injection.dart';
+import 'package:carzo/core/helpers/auth_session.dart';
 import 'package:carzo/core/routes/app_router.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -14,7 +15,9 @@ void main() async {
   //
   await ScreenUtil.ensureScreenSize();
   //
-  runApp(CarzoApp(appRouter: AppRouter()));
+  final isLoggedIn = await AuthSession.isLoggedIn();
+  //
+  runApp(CarzoApp(appRouter: AppRouter(), isLoggedIn: isLoggedIn));
 }
 
 // flutter run --flavor development -t lib/main_development.dart

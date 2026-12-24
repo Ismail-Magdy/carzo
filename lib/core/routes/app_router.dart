@@ -3,7 +3,8 @@ import 'package:carzo/core/helpers/constants.dart';
 import 'package:carzo/core/routes/routes.dart';
 import 'package:carzo/features/brands/manager/all_brands_cubit.dart';
 import 'package:carzo/features/brands/presentation/screens/brands_screen.dart';
-import 'package:carzo/features/car_details/car_details_screen.dart';
+import 'package:carzo/features/car_details/manager/car_details_cubit.dart';
+import 'package:carzo/features/car_details/presentation/screens/car_details_screen.dart';
 import 'package:carzo/features/favorite/presentation/screens/favorite_screen.dart';
 import 'package:carzo/features/get_started/presentation/screens/get_started_screen.dart';
 import 'package:carzo/features/home/presentation/screens/home_screen.dart';
@@ -105,7 +106,13 @@ class AppRouter {
 
       /// Car Details Screen
       case Routes.carDetailsScreen:
-        return MaterialPageRoute(builder: (_) => const CarDetailsScreen());
+        return MaterialPageRoute(
+          builder: (_) => BlocProvider<CarDetailsCubit>(
+            create: (context) =>
+                getIt<CarDetailsCubit>()..emitCarDetails(carDetailsId),
+            child: const CarDetailsScreen(),
+          ),
+        );
 
       /// Brands Screen
       case Routes.brandsScreen:

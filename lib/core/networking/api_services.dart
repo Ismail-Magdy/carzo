@@ -9,6 +9,7 @@ import 'package:dio/dio.dart';
 import 'package:retrofit/retrofit.dart';
 
 import '../../features/car_brand/data/models/car_brand_model.dart';
+import '../../features/car_details/data/models/car_details_model.dart';
 
 part 'api_services.g.dart';
 
@@ -39,4 +40,8 @@ abstract class ApiServices {
   Future<List<CarBrandModel>> getCarsByBrand(
     @Path("brandName") String brandName,
   );
+
+  /// Get Car Details
+  @GET("${ApiConstants.apiCarsDetails}/{id}")
+  Future<CarDetailsModel> getCarDetails(@Path("id") String carId);
 }

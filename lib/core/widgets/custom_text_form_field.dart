@@ -47,6 +47,21 @@ class CustomTextFormField extends StatefulWidget {
   /// Controls auto validation behavior.
   final AutovalidateMode autovalidateMode;
 
+  /// Optional leading widget (e.g. an SVG icon); wins over [prefixIcon].
+  final Widget? prefix;
+
+  /// Optional trailing widget (not used by password fields).
+  final Widget? suffix;
+
+  /// Lines shown; more than 1 for multi-line text such as a description.
+  final int maxLines;
+
+  /// Makes the field a picker: no typing, [onTap] opens the choices.
+  final bool readOnly;
+
+  /// Called when the field is tapped.
+  final VoidCallback? onTap;
+
   const CustomTextFormField({
     super.key,
     required this.controller,
@@ -59,6 +74,11 @@ class CustomTextFormField extends StatefulWidget {
     this.maxLength,
     this.inputFormatters,
     this.autovalidateMode = .onUserInteraction,
+    this.prefix,
+    this.suffix,
+    this.maxLines = 1,
+    this.readOnly = false,
+    this.onTap,
   });
 
   @override
@@ -176,6 +196,10 @@ class _CustomTextFormFieldState extends State<CustomTextFormField> {
       /// Controls when validation runs.
       autovalidateMode: widget.autovalidateMode,
 
+      maxLines: widget.fieldType == .password ? 1 : widget.maxLines,
+      readOnly: widget.readOnly,
+      onTap: widget.onTap,
+
       /// Text style inside the field.
       style: TextStyle(color: AppColors.primaryColor, fontSize: 14.sp),
 
@@ -185,9 +209,11 @@ class _CustomTextFormFieldState extends State<CustomTextFormField> {
         hintStyle: TextStyle(color: AppColors.textColor),
 
         /// Optional prefix icon.
-        prefixIcon: widget.prefixIcon != null
-            ? Icon(widget.prefixIcon, color: AppColors.greyColor)
-            : null,
+        prefixIcon:
+            widget.prefix ??
+            (widget.prefixIcon != null
+                ? Icon(widget.prefixIcon, color: AppColors.greyColor)
+                : null),
 
         filled: true,
         fillColor: AppColors.whiteColor.withValues(alpha: 0.8),
@@ -220,7 +246,7 @@ class _CustomTextFormFieldState extends State<CustomTextFormField> {
                   color: Colors.grey,
                 ),
               )
-            : null,
+            : widget.suffix,
       ),
     );
   }

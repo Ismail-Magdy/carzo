@@ -11,6 +11,10 @@ class CustomAlertDialog extends StatelessWidget {
   final IconData dialogIcon;
   final void Function() onPressed;
 
+  /// Icon, header and body color; dark on light dialogs such as the teal
+  /// "Important Note" (Five.pdf).
+  final Color foregroundColor;
+
   const CustomAlertDialog({
     super.key,
     required this.dialogIcon,
@@ -18,6 +22,7 @@ class CustomAlertDialog extends StatelessWidget {
     required this.dialogBody,
     required this.dialogColor,
     required this.onPressed,
+    this.foregroundColor = AppColors.whiteColor,
   });
 
   @override
@@ -37,22 +42,18 @@ class CustomAlertDialog extends StatelessWidget {
                 shape: .circle,
               ),
               padding: .all(10.r),
-              child: Icon(dialogIcon, color: AppColors.whiteColor, size: 40.r),
+              child: Icon(dialogIcon, color: foregroundColor, size: 40.r),
             ),
             verticalSpace(10),
             Text(
               dialogHeader,
-              style: AppFonts.font18DarkBold.copyWith(
-                color: AppColors.whiteColor,
-              ),
+              style: AppFonts.font18DarkBold.copyWith(color: foregroundColor),
             ),
             verticalSpace(10),
             Text(
               dialogBody,
               textAlign: .center,
-              style: AppFonts.font15DarkMedium.copyWith(
-                color: AppColors.whiteColor,
-              ),
+              style: AppFonts.font15DarkMedium.copyWith(color: foregroundColor),
             ),
             verticalSpace(20),
             SizedBox(
@@ -66,7 +67,12 @@ class CustomAlertDialog extends StatelessWidget {
                 ),
                 child: Text(
                   "OK",
-                  style: AppFonts.font15DarkMedium.copyWith(color: dialogColor),
+                  // On light dialogs the dialog color is too faint for text.
+                  style: AppFonts.font15DarkMedium.copyWith(
+                    color: foregroundColor == AppColors.whiteColor
+                        ? dialogColor
+                        : foregroundColor,
+                  ),
                 ),
               ),
             ),

@@ -1,5 +1,6 @@
 import 'package:carzo/core/helpers/extensions.dart';
 import 'package:carzo/core/themes/app_colors.dart';
+import 'package:carzo/core/widgets/custom_car_list_card.dart';
 import 'package:carzo/core/widgets/custom_common_app_bar.dart';
 import 'package:carzo/core/widgets/error_screen.dart';
 import 'package:flutter/material.dart';
@@ -11,7 +12,6 @@ import '../../../../core/widgets/custom_list_view_loading.dart';
 import '../../data/models/all_cars_model.dart';
 import '../../manager/all_cars_cubit.dart';
 import '../../manager/all_cars_state.dart';
-import '../widgets/custom_recommend_for_you_card.dart';
 
 class RecommendForYouScreen extends StatelessWidget {
   const RecommendForYouScreen({super.key});
@@ -48,7 +48,7 @@ class RecommendForYouScreen extends StatelessWidget {
                             //ListView Item
                             itemBuilder: (context, index) {
                               final car = allCars[index];
-                              return CustomRecommendForYouCard(
+                              return CustomCarListCard(
                                 image: car.url?.isNotEmpty == true
                                     ? car.url!.first.url ?? ""
                                     : "",

@@ -123,11 +123,11 @@ class CustomDrawer extends StatelessWidget {
           verticalSpace(15),
           //
           CustomDrawerItem(
-            title: "Setting",
+            title: "Settings",
             icon: "assets/svgs/setting.svg",
             onTap: () {
-              // TODO: Navigate to Related Screen
               scaffoldKey.currentState?.closeDrawer();
+              context.pushNamed(Routes.userScreen);
             },
           ),
           //

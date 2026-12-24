@@ -42,7 +42,9 @@ Future<void> initGetIt() async {
   getIt.registerFactory<AllBrandsCubit>(() => AllBrandsCubit(getIt()));
 
   /// Favorite Cars
-  getIt.registerLazySingleton<FavoriteCubit>(() => FavoriteCubit());
+  getIt.registerLazySingleton<FavoriteCubit>(
+    () => FavoriteCubit()..loadFavorites(),
+  );
 
   /// Car Brand
   getIt.registerLazySingleton<CarBrandRepo>(() => CarBrandRepo(getIt()));

@@ -47,21 +47,20 @@ class RecommendForYouScreen extends StatelessWidget {
                             padding: .only(top: 8.h, bottom: 28.h),
                             //ListView Item
                             itemBuilder: (context, index) {
+                              final car = allCars[index];
                               return CustomRecommendForYouCard(
-                                image: allCars[index].url!.first.url ?? "",
-                                title: allCars[index].carName ?? "Unknown Car",
-                                type: allCars[index].status ?? "Unknown",
-                                location:
-                                    allCars[index].dealershipName ?? "Unknown",
-                                price:
-                                    allCars[index].price?.toString() ?? "N/A",
-                                itemId: allCars[index].carId.toString(),
+                                image: car.url?.isNotEmpty == true
+                                    ? car.url!.first.url ?? ""
+                                    : "",
+                                title: car.carName ?? "Unknown Car",
+                                type: car.condition ?? "Unknown",
+                                location: car.dealershipName ?? "Unknown",
+                                price: car.price?.toString() ?? "N/A",
+                                itemId: car.carId.toString(),
                                 // on Tap
                                 onTap: () {
-                                  carDetailsStatus =
-                                      allCars[index].status ?? "Unknown";
-                                  carDetailsId = allCars[index].carId
-                                      .toString();
+                                  carDetailsStatus = car.condition ?? "Unknown";
+                                  carDetailsId = car.carId.toString();
                                   // Navigate to Car Details Screen
                                   context.pushNamed(Routes.carDetailsScreen);
                                 },

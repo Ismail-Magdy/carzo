@@ -16,7 +16,7 @@ class ErrorScreen extends StatelessWidget {
         mainAxisAlignment: .center,
         crossAxisAlignment: .center,
         children: [
-          Center(child: Image.asset("assets/images/error_page.png")),
+          Center(child: Image.asset("assets/images/photos/error_page.png")),
           Text("An Error Occurred.", style: AppFonts.font18DarkSemiBold),
           //
           verticalSpace(16),

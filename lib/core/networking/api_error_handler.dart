@@ -121,6 +121,7 @@ ApiErrorModel _handleError(DioException error) {
     case .sendTimeout:
       return DataSource.sendTimeout.getFailure();
     case .receiveTimeout:
+    case .transformTimeout:
       return DataSource.receiveTimeout.getFailure();
     case .cancel:
       return DataSource.cancel.getFailure();

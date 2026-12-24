@@ -26,6 +26,8 @@ import '../../features/car_showrooms/manager/car_showrooms_cubit.dart';
 import '../../features/car_showrooms/manager/showroom_cars_cubit.dart';
 import '../../features/service_companies/data/repos/service_companies_repo.dart';
 import '../../features/service_companies/manager/service_companies_cubit.dart';
+import '../../features/sell_car/data/repos/sell_car_repo.dart';
+import '../../features/sell_car/manager/sell_car_cubit.dart';
 
 final getIt = GetIt.instance;
 
@@ -93,4 +95,8 @@ Future<void> initGetIt() async {
   getIt.registerFactory<ServiceCompaniesCubit>(
     () => ServiceCompaniesCubit(getIt()),
   );
+
+  /// Sell Car
+  getIt.registerLazySingleton<SellCarRepo>(() => SellCarRepo(getIt()));
+  getIt.registerFactory<SellCarCubit>(() => SellCarCubit(getIt()));
 }

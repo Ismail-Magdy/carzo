@@ -1,4 +1,4 @@
-import 'package:carzo/features/chat/chat_screen.dart';
+import 'package:carzo/features/chat/presentation/screens/chat_screen.dart';
 import 'package:carzo/core/helpers/spacing.dart';
 import 'package:carzo/core/themes/app_colors.dart';
 import 'package:carzo/features/favorite/presentation/screens/favorite_screen.dart';

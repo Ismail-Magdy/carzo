@@ -1,3 +1,4 @@
+import 'package:carzo/features/service_companies/data/models/company_type.dart';
 import 'package:carzo/core/helpers/spacing.dart';
 import 'package:carzo/features/home/presentation/widgets/custom_drawer_item.dart';
 import 'package:flutter/material.dart';
@@ -83,8 +84,11 @@ class CustomDrawer extends StatelessWidget {
             title: "Insurance\nCompanies",
             icon: "assets/svgs/insurance-companey.svg",
             onTap: () {
-              // TODO: Navigate to Related Screen
               scaffoldKey.currentState?.closeDrawer();
+              context.pushNamed(
+                Routes.serviceCompaniesScreen,
+                arguments: CompanyType.insurance,
+              );
             },
           ),
           //
@@ -94,8 +98,11 @@ class CustomDrawer extends StatelessWidget {
             title: "Maintenance\nCompanies",
             icon: "assets/svgs/mainainance-companies.svg",
             onTap: () {
-              // TODO: Navigate to Related Screen
               scaffoldKey.currentState?.closeDrawer();
+              context.pushNamed(
+                Routes.serviceCompaniesScreen,
+                arguments: CompanyType.maintenance,
+              );
             },
           ),
           //
@@ -105,8 +112,11 @@ class CustomDrawer extends StatelessWidget {
             title: "Rescue\nCompanies",
             icon: "assets/svgs/rescue-companies.svg",
             onTap: () {
-              // TODO: Navigate to Related Screen
               scaffoldKey.currentState?.closeDrawer();
+              context.pushNamed(
+                Routes.serviceCompaniesScreen,
+                arguments: CompanyType.rescue,
+              );
             },
           ),
           //

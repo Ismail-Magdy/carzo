@@ -10,6 +10,7 @@ import 'package:retrofit/retrofit.dart';
 
 import '../../features/car_brand/data/models/car_brand_model.dart';
 import '../../features/car_details/data/models/car_details_model.dart';
+import '../../features/car_showrooms/data/models/showroom_model.dart';
 import '../../features/new_cars/data/models/new_car_model.dart';
 import '../../features/used_cars/data/models/used_car_model.dart';
 
@@ -54,4 +55,14 @@ abstract class ApiServices {
   /// Get Used Cars
   @GET(ApiConstants.apiUsedCars)
   Future<List<UsedCarModel>> getUsedCars();
+
+  /// Get Car Showrooms
+  @GET(ApiConstants.apiCarShowrooms)
+  Future<List<ShowroomModel>> getShowrooms();
+
+  /// Get the cars of one showroom
+  @GET(ApiConstants.apiAllCars)
+  Future<List<AllCarsModel>> getShowroomCars(
+    @Query("dealershipId") String dealershipId,
+  );
 }

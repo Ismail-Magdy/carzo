@@ -2,14 +2,14 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
-import '../../../../core/helpers/spacing.dart';
-import '../../../../core/themes/app_colors.dart';
-import '../../../../core/themes/app_fonts.dart';
-import '../../../../core/widgets/custom_favorite_button.dart';
-import '../../../../core/widgets/custom_progress_indicator.dart';
+import '../helpers/spacing.dart';
+import '../themes/app_colors.dart';
+import '../themes/app_fonts.dart';
+import 'custom_favorite_button.dart';
+import 'custom_progress_indicator.dart';
 
-class CustomCarBrandCard extends StatelessWidget {
-  const CustomCarBrandCard({
+class CustomCarCard extends StatelessWidget {
+  const CustomCarCard({
     super.key,
     required this.image,
     required this.title,

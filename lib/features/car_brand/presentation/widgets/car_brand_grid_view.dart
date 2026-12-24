@@ -1,6 +1,6 @@
 import 'package:carzo/core/helpers/extensions.dart';
 import 'package:carzo/features/car_brand/data/models/car_brand_model.dart';
-import 'package:carzo/features/car_brand/presentation/widgets/custom_car_brand_card.dart';
+import 'package:carzo/core/widgets/custom_car_card.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../core/helpers/constants.dart';
@@ -33,7 +33,7 @@ class CarBrandGridView extends StatelessWidget {
       //
       itemBuilder: (_, index) {
         final car = carBrandsList[index];
-        return CustomCarBrandCard(
+        return CustomCarCard(
           image: car.url?.isNotEmpty == true ? car.url!.first.url ?? "" : "",
           title: car.carName ?? "Unknown",
           type: car.condition ?? "Unknown",

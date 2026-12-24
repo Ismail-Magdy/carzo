@@ -4,7 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../core/helpers/constants.dart';
 import '../../../../core/routes/routes.dart';
 import '../../data/models/favorite_car_model.dart';
-import 'custom_favorite_car_card.dart';
+import '../../../../core/widgets/custom_car_card.dart';
 
 class FavoriteCarsGridView extends StatelessWidget {
   final List<FavoriteCarModel> favoriteCars;
@@ -28,7 +28,7 @@ class FavoriteCarsGridView extends StatelessWidget {
       //
       itemBuilder: (_, index) {
         final car = favoriteCars[index];
-        return CustomFavoriteCarCard(
+        return CustomCarCard(
           image: car.url?.isNotEmpty == true ? car.url!.first.url ?? "" : "",
           title: car.carName ?? "Unknown",
           type: car.condition ?? "Unknown",

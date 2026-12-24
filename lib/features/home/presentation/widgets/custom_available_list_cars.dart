@@ -1,4 +1,4 @@
-import 'package:carzo/features/home/presentation/widgets/custom_available_cars_card.dart';
+import 'package:carzo/core/widgets/custom_car_card.dart';
 import 'package:carzo/features/home/presentation/widgets/custom_home_shimmer_error.dart';
 import 'package:carzo/features/home/presentation/widgets/custom_home_shimmer_loading.dart';
 import 'package:carzo/features/recommend_for_you/data/models/all_cars_model.dart';
@@ -33,7 +33,7 @@ class CustomAvailableListCars extends StatelessWidget {
             return Row(
               mainAxisAlignment: .spaceBetween,
               children: allCars.take(2).map((car) {
-                return CustomAvailableCarsCard(
+                return CustomCarCard(
                   image: car.url?.isNotEmpty == true
                       ? car.url!.first.url ?? ""
                       : "",

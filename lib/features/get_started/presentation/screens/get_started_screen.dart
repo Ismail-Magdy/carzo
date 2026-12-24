@@ -26,12 +26,12 @@ class _GetStartedScreenState extends State<GetStartedScreen> {
     GetStartedModel(
       image: "assets/images/photos/get_started_background1.png",
       title: "Welcome to\nCarzo.",
-      desc: " ",
+      description: " ",
     ),
     GetStartedModel(
       image: "assets/images/photos/get_started_background2.png",
       title: "Lets Start...\nFind a perfect and favorite car for you.",
-      desc:
+      description:
           "Discover your next adventure with Carzo. We're here to provide a seamless car sale experience.\n\nLet’s get started on your journey.",
     ),
   ];
@@ -81,7 +81,7 @@ class _GetStartedScreenState extends State<GetStartedScreen> {
                   padding: .only(left: 30.w, right: 30.w, bottom: 35.h),
                   child: Column(
                     children: [
-                      // Texts
+                      // Texts Skip and Back
                       GestureDetector(
                         onTap: () {
                           if (currentIndex == 1) {
@@ -118,7 +118,7 @@ class _GetStartedScreenState extends State<GetStartedScreen> {
                       const Spacer(),
                       // Desc
                       CustomDescription(
-                        description: screens[index].desc.toString(),
+                        descriptionText: screens[index].description.toString(),
                       ),
                       //
                       const Spacer(),
@@ -134,6 +134,7 @@ class _GetStartedScreenState extends State<GetStartedScreen> {
                         currentIndex: currentIndex,
                         pageController: _pageController,
                       ),
+                      //
                     ],
                   ),
                 ),

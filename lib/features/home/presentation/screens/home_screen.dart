@@ -14,7 +14,10 @@ import '../widgets/custom_new_cars_section.dart';
 import '../widgets/custom_search_and_drawer.dart';
 
 class HomeScreen extends StatefulWidget {
-  const HomeScreen({super.key});
+  const HomeScreen({super.key, this.onSearchTap});
+
+  /// Opens the Search tab (supplied by the root screen).
+  final VoidCallback? onSearchTap;
 
   @override
   State<HomeScreen> createState() => _HomeScreenState();
@@ -44,7 +47,10 @@ class _HomeScreenState extends State<HomeScreen> {
               //
               verticalSpace(5),
               //
-              CustomSearchAndDrawer(scaffoldKey: _scaffoldKey, onTap: () {}),
+              CustomSearchAndDrawer(
+                scaffoldKey: _scaffoldKey,
+                onTap: () => widget.onSearchTap?.call(),
+              ),
               //
               verticalSpace(30),
               //

@@ -27,6 +27,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../features/car_brand/manager/car_brand_cubit.dart';
 import '../../features/car_brand/presentation/screens/car_brand_screen.dart';
 import '../../features/recommend_for_you/data/repos/all_cars_repo.dart';
+import '../../features/search/manager/search_cubit.dart';
 
 class AppRouter {
   Route? generateRoute(RouteSettings settings) {
@@ -81,6 +82,11 @@ class AppRouter {
             providers: [
               BlocProvider<AllCarsCubit>(
                 create: (context) => getIt<AllCarsCubit>()..emitAllCars(),
+              ),
+              // At the root so the query and brand survive tab switches.
+              BlocProvider<SearchCubit>(
+                create: (context) =>
+                    getIt<SearchCubit>()..selectBrand(CarBrands.all),
               ),
             ],
             child: const RootScreen(),

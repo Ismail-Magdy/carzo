@@ -3,7 +3,7 @@ import 'package:carzo/core/helpers/spacing.dart';
 import 'package:carzo/core/themes/app_colors.dart';
 import 'package:carzo/features/favorite/presentation/screens/favorite_screen.dart';
 import 'package:carzo/features/home/presentation/screens/home_screen.dart';
-import 'package:carzo/features/search/search_screen.dart';
+import 'package:carzo/features/search/presentation/screens/search_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
@@ -17,8 +17,8 @@ class RootScreen extends StatefulWidget {
 
 class _RootScreenState extends State<RootScreen> {
   //
-  List<Widget> screens = [
-    const HomeScreen(),
+  late final List<Widget> screens = [
+    HomeScreen(onSearchTap: () => setState(() => currentIndex = 1)),
     const SearchScreen(),
     const FavoriteScreen(),
     const ChatScreen(),

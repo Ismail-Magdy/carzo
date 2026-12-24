@@ -13,6 +13,8 @@ import 'package:carzo/features/login/presentation/screens/login_screen.dart';
 import 'package:carzo/core/helpers/car_brands.dart';
 import 'package:carzo/features/new_cars/manager/new_cars_cubit.dart';
 import 'package:carzo/features/new_cars/presentation/screens/new_cars_screen.dart';
+import 'package:carzo/features/used_cars/manager/used_cars_cubit.dart';
+import 'package:carzo/features/used_cars/presentation/screens/used_cars_screen.dart';
 import 'package:carzo/features/notification/presentation/screens/notification_screen.dart';
 import 'package:carzo/features/recommend_for_you/manager/all_cars_cubit.dart';
 import 'package:carzo/features/recommend_for_you/presentation/screens/recommend_for_you_screen.dart';
@@ -143,6 +145,15 @@ class AppRouter {
           builder: (_) => BlocProvider<NewCarsCubit>(
             create: (context) => getIt<NewCarsCubit>()..emitNewCars(brand),
             child: const NewCarsScreen(),
+          ),
+        );
+
+      /// Used Cars Screen
+      case Routes.usedCarsScreen:
+        return MaterialPageRoute(
+          builder: (_) => BlocProvider<UsedCarsCubit>(
+            create: (context) => getIt<UsedCarsCubit>()..emitUsedCars(),
+            child: const UsedCarsScreen(),
           ),
         );
 

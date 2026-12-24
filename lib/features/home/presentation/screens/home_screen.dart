@@ -107,10 +107,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     CustomTwoTexts(
                       padding: 5,
                       leftText: "Our Services",
-                      onTap: () {
-                        // TODO :
-                        // context.pushNamed(Routes.ourServicesView);
-                      },
+                      onTap: () => context.pushNamed(Routes.ourServicesScreen),
                     ),
                     //
                     verticalSpace(14),

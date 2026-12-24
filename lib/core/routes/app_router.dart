@@ -24,6 +24,9 @@ import 'package:carzo/features/service_companies/data/models/company_type.dart';
 import 'package:carzo/features/service_companies/manager/service_companies_cubit.dart';
 import 'package:carzo/features/service_companies/presentation/screens/company_details_screen.dart';
 import 'package:carzo/features/service_companies/presentation/screens/service_companies_screen.dart';
+import 'package:carzo/features/sell_car/manager/sell_car_cubit.dart';
+import 'package:carzo/features/sell_car/presentation/screens/sell_car_screen.dart';
+import 'package:carzo/features/sell_car/presentation/screens/sell_personal_car_screen.dart';
 import 'package:carzo/features/notification/presentation/screens/notification_screen.dart';
 import 'package:carzo/features/recommend_for_you/manager/all_cars_cubit.dart';
 import 'package:carzo/features/recommend_for_you/presentation/screens/recommend_for_you_screen.dart';
@@ -208,6 +211,24 @@ class AppRouter {
         return MaterialPageRoute(
           builder: (_) => CompanyDetailsScreen(
             args: settings.arguments as CompanyDetailsArgs,
+          ),
+        );
+
+      /// SellCarScreen (hub with the Recommended For You row)
+      case Routes.sellCarScreen:
+        return MaterialPageRoute(
+          builder: (_) => BlocProvider<AllCarsCubit>(
+            create: (context) => getIt<AllCarsCubit>()..emitAllCars(),
+            child: const SellCarScreen(),
+          ),
+        );
+
+      /// SellPersonalCarScreen
+      case Routes.sellPersonalCarScreen:
+        return MaterialPageRoute(
+          builder: (_) => BlocProvider<SellCarCubit>(
+            create: (context) => getIt<SellCarCubit>(),
+            child: const SellPersonalCarScreen(),
           ),
         );
 

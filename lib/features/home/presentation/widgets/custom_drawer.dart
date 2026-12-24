@@ -62,8 +62,8 @@ class CustomDrawer extends StatelessWidget {
             title: "Sell Car",
             icon: "assets/svgs/sell-car.svg",
             onTap: () {
-              // TODO: Navigate to Related Screen
               scaffoldKey.currentState?.closeDrawer();
+              context.pushNamed(Routes.sellCarScreen);
             },
           ),
           //

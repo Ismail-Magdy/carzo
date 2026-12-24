@@ -24,6 +24,10 @@
 		<string>????</string>
 		<key>CFBundleVersion</key>
 		<string>$(FLUTTER_BUILD_NUMBER)</string>
+		<key>NSCameraUsageDescription</key>
+		<string>Carzo uses the camera to take photos of the car you want to sell.</string>
+		<key>NSPhotoLibraryUsageDescription</key>
+		<string>Carzo uses your photos to add pictures of the car you want to sell.</string>
 		<key>LSApplicationQueriesSchemes</key>
 		<array>
 			<string>tel</string>

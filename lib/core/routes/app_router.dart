@@ -15,6 +15,11 @@ import 'package:carzo/features/new_cars/manager/new_cars_cubit.dart';
 import 'package:carzo/features/new_cars/presentation/screens/new_cars_screen.dart';
 import 'package:carzo/features/used_cars/manager/used_cars_cubit.dart';
 import 'package:carzo/features/used_cars/presentation/screens/used_cars_screen.dart';
+import 'package:carzo/features/car_showrooms/data/models/showroom_model.dart';
+import 'package:carzo/features/car_showrooms/manager/car_showrooms_cubit.dart';
+import 'package:carzo/features/car_showrooms/manager/showroom_cars_cubit.dart';
+import 'package:carzo/features/car_showrooms/presentation/screens/car_showrooms_screen.dart';
+import 'package:carzo/features/car_showrooms/presentation/screens/showroom_details_screen.dart';
 import 'package:carzo/features/notification/presentation/screens/notification_screen.dart';
 import 'package:carzo/features/recommend_for_you/manager/all_cars_cubit.dart';
 import 'package:carzo/features/recommend_for_you/presentation/screens/recommend_for_you_screen.dart';
@@ -160,6 +165,26 @@ class AppRouter {
           builder: (_) => BlocProvider<UsedCarsCubit>(
             create: (context) => getIt<UsedCarsCubit>()..emitUsedCars(),
             child: const UsedCarsScreen(),
+          ),
+        );
+
+      /// CarShowroomsScreen
+      case Routes.carShowroomsScreen:
+        return MaterialPageRoute(
+          builder: (_) => BlocProvider<CarShowroomsCubit>(
+            create: (context) => getIt<CarShowroomsCubit>()..emitShowrooms(),
+            child: const CarShowroomsScreen(),
+          ),
+        );
+
+      /// ShowroomDetailsScreen (arguments: the tapped ShowroomModel)
+      case Routes.showroomDetailsScreen:
+        final showroom = settings.arguments as ShowroomModel;
+        return MaterialPageRoute(
+          builder: (_) => BlocProvider<ShowroomCarsCubit>(
+            create: (context) =>
+                getIt<ShowroomCarsCubit>()..emitShowroomCars(showroom.id),
+            child: ShowroomDetailsScreen(showroom: showroom),
           ),
         );
 

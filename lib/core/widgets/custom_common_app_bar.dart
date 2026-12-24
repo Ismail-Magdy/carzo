@@ -40,7 +40,20 @@ class CustomCommonAppBar extends StatelessWidget {
                 ),
               ),
               //
-              Text(text, style: AppFonts.font18DarkBold),
+              // Takes the space between the buttons, so long titles
+              // ("Maintenance Companies") shrink instead of overflowing.
+              Expanded(
+                child: Padding(
+                  padding: .symmetric(horizontal: 8.w),
+                  child: Text(
+                    text,
+                    textAlign: .center,
+                    maxLines: 1,
+                    overflow: .ellipsis,
+                    style: AppFonts.font18DarkBold,
+                  ),
+                ),
+              ),
               //
               Container(
                 width: 40.w,

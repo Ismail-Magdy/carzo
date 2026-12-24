@@ -6,7 +6,7 @@ import '../../../../core/helpers/spacing.dart';
 import '../../../../core/themes/app_colors.dart';
 import '../../../../core/themes/app_fonts.dart';
 import '../../data/models/car_details_model.dart';
-import 'seller_avatar.dart';
+import '../../../../core/widgets/seller_avatar.dart';
 
 /// "Buy Now" bottom sheet: seller avatar and name, with buttons for the
 /// contact options the seller provides (Phone Number, WhatsApp, Location).

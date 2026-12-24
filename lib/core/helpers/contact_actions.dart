@@ -30,11 +30,17 @@ class ContactActions {
     );
   }
 
-  static Future<void> openLocation(BuildContext context, String locationUrl) {
+  /// [header] is "Address" on Car Details and "Location" on showrooms and
+  /// companies, as in the design.
+  static Future<void> openLocation(
+    BuildContext context,
+    String locationUrl, {
+    String header = "Address",
+  }) {
     return _confirmAndLaunch(
       context,
       iconAsset: "assets/svgs/location.svg",
-      header: "Address",
+      header: header,
       body: locationUrl,
       launch: () => UrlLauncherHelper.openUrl(locationUrl),
     );

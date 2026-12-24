@@ -1,6 +1,6 @@
 import 'package:carzo/features/car_details/data/models/car_details_model.dart';
 import 'package:carzo/features/car_details/presentation/widgets/car_features_grid.dart';
-import 'package:carzo/features/car_details/presentation/widgets/seller_avatar.dart';
+import 'package:carzo/core/widgets/seller_avatar.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'car_details_test_data.dart';

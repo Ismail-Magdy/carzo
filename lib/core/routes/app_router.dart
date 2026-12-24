@@ -21,7 +21,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../features/car_brand/manager/car_brand_cubit.dart';
 import '../../features/car_brand/presentation/screens/car_brand_screen.dart';
-import '../../features/favorite/manager/favorite_cubit.dart';
 import '../../features/recommend_for_you/data/repos/all_cars_repo.dart';
 
 class AppRouter {
@@ -78,9 +77,7 @@ class AppRouter {
               BlocProvider<AllCarsCubit>(
                 create: (context) => getIt<AllCarsCubit>()..emitAllCars(),
               ),
-              BlocProvider.value(value: getIt<FavoriteCubit>()),
             ],
-
             child: const RootScreen(),
           ),
         );
@@ -96,25 +93,15 @@ class AppRouter {
       /// RecommendForYouScreen
       case Routes.recommendForYouScreen:
         return MaterialPageRoute(
-          builder: (_) => MultiBlocProvider(
-            providers: [
-              BlocProvider<AllCarsCubit>(
-                create: (context) => getIt<AllCarsCubit>()..emitAllCars(),
-              ),
-              BlocProvider<FavoriteCubit>.value(value: getIt<FavoriteCubit>()),
-            ],
+          builder: (_) => BlocProvider<AllCarsCubit>(
+            create: (context) => getIt<AllCarsCubit>()..emitAllCars(),
             child: const RecommendForYouScreen(),
           ),
         );
 
       /// Favorite Screen
       case Routes.favoriteScreen:
-        return MaterialPageRoute(
-          builder: (_) => BlocProvider<FavoriteCubit>.value(
-            value: getIt<FavoriteCubit>(),
-            child: const FavoriteScreen(),
-          ),
-        );
+        return MaterialPageRoute(builder: (_) => const FavoriteScreen());
 
       /// Car Details Screen
       case Routes.carDetailsScreen:
@@ -132,15 +119,9 @@ class AppRouter {
       /// Car Brand Screen
       case Routes.carBrandScreen:
         return MaterialPageRoute(
-          builder: (_) => MultiBlocProvider(
-            providers: [
-              BlocProvider<CarBrandCubit>(
-                create: (context) =>
-                    getIt<CarBrandCubit>()
-                      ..emitGetAllBrandCars(masterBrandName),
-              ),
-              BlocProvider<FavoriteCubit>.value(value: getIt<FavoriteCubit>()),
-            ],
+          builder: (_) => BlocProvider<CarBrandCubit>(
+            create: (context) =>
+                getIt<CarBrandCubit>()..emitGetAllBrandCars(masterBrandName),
             child: CarBrandScreen(brandName: masterBrandName),
           ),
         );

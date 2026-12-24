@@ -1,22 +1,26 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import '../../../../core/themes/app_colors.dart';
-import '../../../../core/themes/app_fonts.dart';
+import '../themes/app_colors.dart';
+import '../themes/app_fonts.dart';
 
-/// Dealership logo, or the seller's initials when there is no logo
-/// (personal ads, Six.pdf).
+/// Round logo of a dealership, showroom or company, or the name's initials
+/// when there is no logo (personal ads, Six.pdf).
 class SellerAvatar extends StatelessWidget {
   const SellerAvatar({
     super.key,
     required this.name,
     this.logoUrl,
     this.size = 55,
+    this.borderColor,
   });
 
   final String? name;
   final String? logoUrl;
   final double size;
+
+  /// Optional ring around the logo (Car Showrooms list, Three.pdf).
+  final Color? borderColor;
 
   /// `ahmed_hany` → `AH`, `Four Brothers` → `FB`, `Kia` → `K`.
   static String initialsOf(String? name) {
@@ -42,9 +46,12 @@ class SellerAvatar extends StatelessWidget {
     return Container(
       width: size.r,
       height: size.r,
-      decoration: const BoxDecoration(
+      decoration: BoxDecoration(
         color: AppColors.primaryColor,
         shape: .circle,
+        border: borderColor == null
+            ? null
+            : .all(color: borderColor!, width: 3.r),
       ),
       clipBehavior: .antiAlias,
       child: logoUrl == null
@@ -52,6 +59,15 @@ class SellerAvatar extends StatelessWidget {
           : CachedNetworkImage(
               imageUrl: logoUrl!,
               fit: .cover,
+              placeholder: (context, url) => const ColoredBox(
+                color: AppColors.whiteColor,
+                child: Center(
+                  child: CircularProgressIndicator(
+                    strokeWidth: 2,
+                    color: AppColors.primaryColor,
+                  ),
+                ),
+              ),
               errorWidget: (context, url, error) => initials,
             ),
     );

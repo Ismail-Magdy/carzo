@@ -6,7 +6,7 @@ import '../../../../core/helpers/spacing.dart';
 import '../../../../core/themes/app_colors.dart';
 import '../../../../core/themes/app_fonts.dart';
 import '../../data/models/car_details_model.dart';
-import 'seller_avatar.dart';
+import '../../../../core/widgets/seller_avatar.dart';
 
 /// Seller avatar and name, with quick call and chat (WhatsApp) buttons.
 class CarSellerRow extends StatelessWidget {

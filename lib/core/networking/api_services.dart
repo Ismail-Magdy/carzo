@@ -10,6 +10,7 @@ import 'package:retrofit/retrofit.dart';
 
 import '../../features/car_brand/data/models/car_brand_model.dart';
 import '../../features/car_details/data/models/car_details_model.dart';
+import '../../features/new_cars/data/models/new_car_model.dart';
 
 part 'api_services.g.dart';
 
@@ -44,4 +45,8 @@ abstract class ApiServices {
   /// Get Car Details
   @GET("${ApiConstants.apiCarsDetails}/{id}")
   Future<CarDetailsModel> getCarDetails(@Path("id") String carId);
+
+  /// Get New Cars (an empty brand name returns every brand)
+  @GET("${ApiConstants.apiNewCars}{brandName}")
+  Future<List<NewCarModel>> getNewCars(@Path("brandName") String brandName);
 }

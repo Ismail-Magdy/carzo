@@ -3,6 +3,8 @@ import 'package:carzo/features/home/presentation/widgets/custom_drawer_item.dart
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
+import '../../../../core/helpers/extensions.dart';
+import '../../../../core/routes/routes.dart';
 import '../../../../core/themes/app_colors.dart';
 
 class CustomDrawer extends StatelessWidget {
@@ -37,8 +39,8 @@ class CustomDrawer extends StatelessWidget {
             title: "New Cars",
             icon: "assets/svgs/car-brand.svg",
             onTap: () {
-              // TODO: Navigate to Related Screen
               scaffoldKey.currentState?.closeDrawer();
+              context.pushNamed(Routes.newCarsScreen);
             },
           ),
           //

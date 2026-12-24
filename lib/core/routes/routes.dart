@@ -21,4 +21,5 @@ class Routes {
   static const String sellCarScreen = "/sellCarScreen";
   static const String sellPersonalCarScreen = "/sellPersonalCarScreen";
   static const String ourServicesScreen = "/ourServicesScreen";
+  static const String helpSupportChatScreen = "/helpSupportChatScreen";
 }

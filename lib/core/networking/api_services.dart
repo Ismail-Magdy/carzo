@@ -12,6 +12,7 @@ import '../../features/car_brand/data/models/car_brand_model.dart';
 import '../../features/car_details/data/models/car_details_model.dart';
 import '../../features/car_showrooms/data/models/showroom_model.dart';
 import '../../features/new_cars/data/models/new_car_model.dart';
+import '../../features/service_companies/data/models/company_model.dart';
 import '../../features/used_cars/data/models/used_car_model.dart';
 
 part 'api_services.g.dart';
@@ -65,4 +66,16 @@ abstract class ApiServices {
   Future<List<AllCarsModel>> getShowroomCars(
     @Query("dealershipId") String dealershipId,
   );
+
+  /// Get Insurance Companies
+  @GET(ApiConstants.apiInsuranceCompanies)
+  Future<List<CompanyModel>> getInsuranceCompanies();
+
+  /// Get Maintenance Companies
+  @GET(ApiConstants.apiMaintenanceCompanies)
+  Future<List<CompanyModel>> getMaintenanceCompanies();
+
+  /// Get Rescue Companies
+  @GET(ApiConstants.apiRescueCompanies)
+  Future<List<CompanyModel>> getRescueCompanies();
 }

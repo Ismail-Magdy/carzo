@@ -23,7 +23,14 @@ class CustomTwoTexts extends StatelessWidget {
         child: Row(
           mainAxisAlignment: .spaceBetween,
           children: [
-            Text(leftText, style: AppFonts.font16DarkSemiBold),
+            Flexible(
+              child: Text(
+                leftText,
+                maxLines: 1,
+                overflow: .ellipsis,
+                style: AppFonts.font16DarkSemiBold,
+              ),
+            ),
             Text("View All", style: AppFonts.font14GreyRegular),
           ],
         ),

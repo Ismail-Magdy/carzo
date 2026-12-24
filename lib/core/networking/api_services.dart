@@ -78,4 +78,9 @@ abstract class ApiServices {
   /// Get Rescue Companies
   @GET(ApiConstants.apiRescueCompanies)
   Future<List<CompanyModel>> getRescueCompanies();
+
+  /// Sell a personal car (multipart: text fields and the photos)
+  @POST(ApiConstants.apiSellPersonalCar)
+  @MultiPart()
+  Future<void> sellPersonalCar(@Body() FormData formData);
 }

@@ -13,6 +13,8 @@ import 'package:get_it/get_it.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../../features/brands/manager/all_brands_cubit.dart';
 import '../../features/car_brand/manager/car_brand_cubit.dart';
+import '../../features/car_details/data/repos/car_details_repo.dart';
+import '../../features/car_details/manager/car_details_cubit.dart';
 
 final getIt = GetIt.instance;
 
@@ -49,4 +51,8 @@ Future<void> initGetIt() async {
   /// Car Brand
   getIt.registerLazySingleton<CarBrandRepo>(() => CarBrandRepo(getIt()));
   getIt.registerFactory<CarBrandCubit>(() => CarBrandCubit(getIt()));
+
+  /// Car Details
+  getIt.registerLazySingleton<CarDetailsRepo>(() => CarDetailsRepo(getIt()));
+  getIt.registerFactory<CarDetailsCubit>(() => CarDetailsCubit(getIt()));
 }

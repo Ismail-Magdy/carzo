@@ -8,11 +8,11 @@ import '../../../../core/themes/app_colors.dart';
 import '../../../../core/widgets/custom_common_app_bar.dart';
 import '../../../../core/widgets/custom_list_view_loading.dart';
 import '../../../../core/widgets/error_screen.dart';
+import '../../../../core/widgets/logo_name_card.dart';
 import '../../../../core/widgets/no_cars_available.dart';
 import '../../data/models/showroom_model.dart';
 import '../../manager/car_showrooms_cubit.dart';
 import '../../manager/car_showrooms_state.dart';
-import '../widgets/showroom_list_item.dart';
 
 class CarShowroomsScreen extends StatelessWidget {
   const CarShowroomsScreen({super.key});
@@ -51,8 +51,9 @@ class CarShowroomsScreen extends StatelessWidget {
                                 separatorBuilder: (_, _) => verticalSpace(14),
                                 itemBuilder: (context, index) {
                                   final showroom = showrooms[index];
-                                  return ShowroomListItem(
-                                    showroom: showroom,
+                                  return LogoNameCard(
+                                    name: showroom.name,
+                                    logoUrl: showroom.logo,
                                     onTap: () => context.pushNamed(
                                       Routes.showroomDetailsScreen,
                                       arguments: showroom,

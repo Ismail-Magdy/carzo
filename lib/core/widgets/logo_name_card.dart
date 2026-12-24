@@ -1,20 +1,22 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import '../../../../core/helpers/spacing.dart';
-import '../../../../core/themes/app_colors.dart';
-import '../../../../core/themes/app_fonts.dart';
-import '../../../../core/widgets/seller_avatar.dart';
-import '../../data/models/showroom_model.dart';
+import '../helpers/spacing.dart';
+import '../themes/app_colors.dart';
+import '../themes/app_fonts.dart';
+import 'seller_avatar.dart';
 
-/// White card: ringed logo on the left, centered name (Three.pdf).
-class ShowroomListItem extends StatelessWidget {
-  const ShowroomListItem({
+/// White card with a ringed logo on the left and the centered name: Car
+/// Showrooms and the Insurance / Maintenance / Rescue lists (Three.pdf).
+class LogoNameCard extends StatelessWidget {
+  const LogoNameCard({
     super.key,
-    required this.showroom,
+    required this.name,
+    required this.logoUrl,
     required this.onTap,
   });
 
-  final ShowroomModel showroom;
+  final String? name;
+  final String? logoUrl;
   final VoidCallback onTap;
 
   @override
@@ -30,15 +32,15 @@ class ShowroomListItem extends StatelessWidget {
           child: Row(
             children: [
               SellerAvatar(
-                name: showroom.name,
-                logoUrl: showroom.logo,
+                name: name,
+                logoUrl: logoUrl,
                 size: 75,
                 borderColor: AppColors.primaryColor,
               ),
               horizontalSpace(12),
               Expanded(
                 child: Text(
-                  showroom.name ?? "Unknown",
+                  name ?? "Unknown",
                   textAlign: .center,
                   maxLines: 2,
                   overflow: .ellipsis,

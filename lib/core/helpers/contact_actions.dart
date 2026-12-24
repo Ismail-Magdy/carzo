@@ -10,11 +10,16 @@ import 'package:flutter_svg/svg.dart';
 class ContactActions {
   ContactActions._();
 
-  static Future<void> callPhone(BuildContext context, String phoneNumber) {
+  /// [header] is "Hotline" for companies that list one.
+  static Future<void> callPhone(
+    BuildContext context,
+    String phoneNumber, {
+    String header = "Phone Number",
+  }) {
     return _confirmAndLaunch(
       context,
       iconAsset: "assets/svgs/call.svg",
-      header: "Phone Number",
+      header: header,
       body: phoneNumber,
       launch: () => UrlLauncherHelper.callPhone(phoneNumber),
     );

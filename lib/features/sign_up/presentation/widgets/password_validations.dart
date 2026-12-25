@@ -45,7 +45,7 @@ class PasswordValidations extends StatelessWidget {
           //
           verticalSpace(2),
           //
-          buildValidationRow("At least 8 characters lon", hasMinLength),
+          buildValidationRow("At least 8 characters long", hasMinLength),
         ],
       ),
     );

@@ -7,8 +7,8 @@ import 'url_launcher_helper.dart';
 class SupportContacts {
   SupportContacts._();
 
-  /// Placeholder: replace with Carzo's real customer service address.
-  static const String customerServiceEmail = "support@example.com";
+  /// Customer service address used by the Chat tab and the profile.
+  static const String customerServiceEmail = "ismailmagdy920@gmail.com";
 
   /// Placeholder: replace with the real link where Carzo can be downloaded.
   static const String appLink = "https://example.com/carzo";

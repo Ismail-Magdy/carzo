@@ -25,18 +25,26 @@ class ApiConstants {
 }
 
 class ApiErrors {
-  static const String badRequestError = "badRequestError";
-  static const String noContent = "noContent";
-  static const String forbiddenError = "forbiddenError";
-  static const String unauthorizedError = "unauthorizedError";
-  static const String notFoundError = "notFoundError";
-  static const String conflictError = "conflictError";
-  static const String internalServerError = "internalServerError";
-  static const String unknownError = "unknownError";
-  static const String timeoutError = "timeoutError";
-  static const String defaultError = "defaultError";
-  static const String cacheError = "cacheError";
-  static const String noInternetError = "noInternetError";
+  static const String badRequestError =
+      "The request was invalid. Please check your input and try again.";
+  static const String noContent = "No data was found.";
+  static const String forbiddenError = "You don't have permission to do this.";
+  static const String unauthorizedError =
+      "You're not authorized. Please log in and try again.";
+  static const String notFoundError =
+      "We couldn't find what you were looking for.";
+  static const String conflictError = "This item already exists.";
+  static const String internalServerError =
+      "The server ran into a problem. Please try again later.";
+  static const String unknownError = "Something went wrong. Please try again.";
+  static const String timeoutError =
+      "The server took too long to respond. Please try again.";
+  static const String defaultError = "Something went wrong. Please try again.";
+  static const String serverUnreachableError =
+      "Couldn't reach the server. Check your connection and try again.";
+  static const String cacheError = "Couldn't load saved data.";
+  static const String noInternetError =
+      "No internet connection. Check your connection and try again.";
   static const String loadingMessage = "loading_message";
   static const String retryAgainMessage = "retry_again_message";
   static const String ok = "Ok";

@@ -112,14 +112,14 @@ class _SignUpScreenState extends State<SignUpScreen> {
                     // Phone Number
                     CustomTextFormField(
                       controller: _phoneNumberController,
-                      hintText: "Enter your phome number.",
+                      hintText: "Enter your phone number.",
                       fieldType: .phoneNumber,
                       inputFormatters: [FilteringTextInputFormatter.digitsOnly],
                     ),
                     //
                     verticalSpace(26),
                     //
-                    CustomAlignText(text: "USER NAME"),
+                    CustomAlignText(text: "USERNAME"),
                     //
                     verticalSpace(10),
                     // UserName

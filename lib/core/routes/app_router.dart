@@ -27,8 +27,6 @@ import 'package:carzo/features/service_companies/presentation/screens/company_de
 import 'package:carzo/features/service_companies/presentation/screens/service_companies_screen.dart';
 import 'package:carzo/features/sell_car/manager/sell_car_cubit.dart';
 import 'package:carzo/features/our_services/presentation/screens/our_services_screen.dart';
-import 'package:carzo/features/chat/manager/chat_cubit.dart';
-import 'package:carzo/features/chat/presentation/screens/help_support_chat_screen.dart';
 import 'package:carzo/features/sell_car/presentation/screens/sell_car_screen.dart';
 import 'package:carzo/features/sell_car/presentation/screens/sell_personal_car_screen.dart';
 import 'package:carzo/features/notification/presentation/screens/notification_screen.dart';
@@ -245,15 +243,6 @@ class AppRouter {
       /// OurServicesScreen
       case Routes.ourServicesScreen:
         return MaterialPageRoute(builder: (_) => const OurServicesScreen());
-
-      /// HelpSupportChatScreen (a new conversation per visit)
-      case Routes.helpSupportChatScreen:
-        return MaterialPageRoute(
-          builder: (_) => BlocProvider<ChatCubit>(
-            create: (context) => getIt<ChatCubit>(),
-            child: const HelpSupportChatScreen(),
-          ),
-        );
 
       /// PrivacyPolicyScreen
       case Routes.privacyPolicyScreen:

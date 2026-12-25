@@ -110,11 +110,6 @@ class UserScreen extends StatelessWidget {
                   ),
                   const ProfileSectionTitle("Support"),
                   ProfileRow(
-                    title: "Help Support Chat",
-                    iconAsset: "assets/svgs/ai_bot.svg",
-                    onTap: () => open(Routes.helpSupportChatScreen),
-                  ),
-                  ProfileRow(
                     title: "Customer Service",
                     iconAsset: "assets/svgs/support.svg",
                     onTap: () => SupportContacts.emailCustomerService(context),

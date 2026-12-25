@@ -182,7 +182,6 @@ void main() {
         'New Cars',
         'Used Cars',
         'Support',
-        'Help Support Chat',
         'Customer Service',
         'Invite Friends',
         'Privacy Policy',

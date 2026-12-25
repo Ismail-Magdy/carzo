@@ -2,16 +2,27 @@ import 'package:carzo/core/di/dependency_injection.dart';
 import 'package:carzo/core/routes/app_router.dart';
 import 'package:carzo/core/routes/routes.dart';
 import 'package:carzo/features/favorite/manager/favorite_cubit.dart';
+import 'package:carzo/features/no_internet/presentation/widgets/no_internet_gate.dart';
+import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class CarzoApp extends StatelessWidget {
-  const CarzoApp({super.key, required this.appRouter, this.isLoggedIn = false});
+  const CarzoApp({
+    super.key,
+    required this.appRouter,
+    this.isLoggedIn = false,
+    this.connectivity,
+  });
   final AppRouter appRouter;
 
   /// Logged-in users start on Home; everyone else on Get Started.
   final bool isLoggedIn;
+
+  /// Network status source for the no-internet page; defaults to
+  /// [Connectivity]. Replaceable in tests.
+  final Connectivity? connectivity;
 
   @override
   Widget build(BuildContext context) {
@@ -29,6 +40,11 @@ class CarzoApp extends StatelessWidget {
             debugShowCheckedModeBanner: false,
             theme: ThemeData(fontFamily: "Poppins"),
             onGenerateRoute: appRouter.generateRoute,
+            // Every screen is covered by "No Internet Connection" offline.
+            builder: (context, child) => NoInternetGate(
+              connectivity: connectivity,
+              child: child ?? const SizedBox.shrink(),
+            ),
             initialRoute: isLoggedIn
                 ? Routes.rootScreen
                 : Routes.getStartedScreen,

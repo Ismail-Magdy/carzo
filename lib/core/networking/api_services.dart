@@ -13,6 +13,7 @@ import '../../features/car_details/data/models/car_details_model.dart';
 import '../../features/car_showrooms/data/models/showroom_model.dart';
 import '../../features/new_cars/data/models/new_car_model.dart';
 import '../../features/service_companies/data/models/company_model.dart';
+import '../../features/selled_cars_history/data/models/advertisement_model.dart';
 import '../../features/used_cars/data/models/used_car_model.dart';
 
 part 'api_services.g.dart';
@@ -83,4 +84,16 @@ abstract class ApiServices {
   @POST(ApiConstants.apiSellPersonalCar)
   @MultiPart()
   Future<void> sellPersonalCar(@Body() FormData formData);
+
+  /// The logged-in user's advertisements
+  @GET(ApiConstants.apiUserAdvertisements)
+  Future<List<AdvertisementModel>> getMyAdvertisements();
+
+  /// One advertisement, for its Car Details page
+  @GET("${ApiConstants.apiDeleteUserAdvertisement}/{id}")
+  Future<CarDetailsModel> getAdvertisementDetails(@Path("id") String id);
+
+  /// Delete an advertisement
+  @DELETE("${ApiConstants.apiDeleteUserAdvertisement}/{id}")
+  Future<void> deleteAdvertisement(@Path("id") String id);
 }

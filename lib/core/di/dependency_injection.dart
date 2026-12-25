@@ -30,6 +30,8 @@ import '../../features/sell_car/data/repos/sell_car_repo.dart';
 import '../../features/sell_car/manager/sell_car_cubit.dart';
 import '../../features/chat/data/repos/chat_repo.dart';
 import '../../features/chat/manager/chat_cubit.dart';
+import '../../features/selled_cars_history/data/repos/advertisements_repo.dart';
+import '../../features/selled_cars_history/manager/my_advertisements_cubit.dart';
 
 final getIt = GetIt.instance;
 
@@ -105,4 +107,12 @@ Future<void> initGetIt() async {
   /// Help Support Chat (Gemini key from --dart-define=GEMINI_API_KEY)
   getIt.registerLazySingleton<ChatRepo>(ChatRepo.fromEnvironment);
   getIt.registerFactory<ChatCubit>(() => ChatCubit(getIt()));
+
+  /// Selled Cars History
+  getIt.registerLazySingleton<AdvertisementsRepo>(
+    () => AdvertisementsRepo(getIt()),
+  );
+  getIt.registerFactory<MyAdvertisementsCubit>(
+    () => MyAdvertisementsCubit(getIt()),
+  );
 }

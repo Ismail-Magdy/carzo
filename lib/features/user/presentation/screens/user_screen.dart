@@ -64,7 +64,7 @@ class UserScreen extends StatelessWidget {
                   ProfileRow(
                     title: "Selled Cars History",
                     iconAsset: "assets/svgs/steering-wheel.svg",
-                    onTap: () => showNotAvailableDialog(context),
+                    onTap: () => open(Routes.selledCarsHistoryScreen),
                   ),
                   ProfileRow(
                     title: "Sell Car",

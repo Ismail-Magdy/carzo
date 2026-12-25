@@ -66,7 +66,10 @@ class FakeCarDetailsRepo extends CarDetailsRepo {
   final List<String> requestedIds = [];
 
   @override
-  Future<ApiResult<CarDetailsModel>> getCarDetails(String carId) async {
+  Future<ApiResult<CarDetailsModel>> getCarDetails(
+    String carId, {
+    bool isAdvertisement = false,
+  }) async {
     requestedIds.add(carId);
     return result;
   }

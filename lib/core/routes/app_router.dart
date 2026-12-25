@@ -3,6 +3,7 @@ import 'package:carzo/core/helpers/constants.dart';
 import 'package:carzo/core/routes/routes.dart';
 import 'package:carzo/features/brands/manager/all_brands_cubit.dart';
 import 'package:carzo/features/brands/presentation/screens/brands_screen.dart';
+import 'package:carzo/features/car_details/data/models/car_details_model.dart';
 import 'package:carzo/features/car_details/manager/car_details_cubit.dart';
 import 'package:carzo/features/car_details/presentation/screens/car_details_screen.dart';
 import 'package:carzo/features/favorite/presentation/screens/favorite_screen.dart';
@@ -38,6 +39,8 @@ import 'package:carzo/features/sign_up/manager/sign_up_cubit.dart';
 import 'package:carzo/features/sign_up/presentation/screens/sign_up_screen.dart';
 import 'package:carzo/features/user/presentation/screens/user_screen.dart';
 import 'package:carzo/features/user/presentation/screens/privacy_policy_screen.dart';
+import 'package:carzo/features/selled_cars_history/manager/my_advertisements_cubit.dart';
+import 'package:carzo/features/selled_cars_history/presentation/screens/selled_cars_history_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../features/car_brand/manager/car_brand_cubit.dart';
@@ -131,11 +134,14 @@ class AppRouter {
         return MaterialPageRoute(builder: (_) => const FavoriteScreen());
 
       /// Car Details Screen
+      /// (arguments: CarDetailsSource.advertisement for a personal ad)
       case Routes.carDetailsScreen:
+        final isAdvertisement =
+            settings.arguments == CarDetailsSource.advertisement;
         return MaterialPageRoute(
           builder: (_) => BlocProvider<CarDetailsCubit>(
-            create: (context) =>
-                getIt<CarDetailsCubit>()..emitCarDetails(carDetailsId),
+            create: (context) => getIt<CarDetailsCubit>()
+              ..emitCarDetails(carDetailsId, isAdvertisement: isAdvertisement),
             child: const CarDetailsScreen(),
           ),
         );
@@ -252,6 +258,16 @@ class AppRouter {
       /// PrivacyPolicyScreen
       case Routes.privacyPolicyScreen:
         return MaterialPageRoute(builder: (_) => const PrivacyPolicyScreen());
+
+      /// SelledCarsHistoryScreen
+      case Routes.selledCarsHistoryScreen:
+        return MaterialPageRoute(
+          builder: (_) => BlocProvider<MyAdvertisementsCubit>(
+            create: (context) =>
+                getIt<MyAdvertisementsCubit>()..emitMyAdvertisements(),
+            child: const SelledCarsHistoryScreen(),
+          ),
+        );
 
       /// Default Case
       default:

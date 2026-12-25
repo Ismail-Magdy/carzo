@@ -45,7 +45,6 @@ dependencies:
   flutter_bloc: ^9.1.1
 
   # For Network Connectivity & Offline Handling
-  flutter_offline: ^6.0.0
   connectivity_plus: ^7.0.0
 
   # For Responsive UI

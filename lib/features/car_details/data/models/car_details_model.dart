@@ -221,3 +221,7 @@ class CarDetailsModel {
         .toList();
   }
 }
+
+/// Where Car Details loads from: a car, or one of the user's personal
+/// advertisements (Selled Cars History). Passed as the route argument.
+enum CarDetailsSource { car, advertisement }

@@ -9,9 +9,16 @@ class CarDetailsRepo {
 
   CarDetailsRepo(this._apiServices);
 
-  Future<ApiResult<CarDetailsModel>> getCarDetails(String carId) async {
+  /// A car (`Car/{id}`), or a personal advertisement
+  /// (`Advertisement/{id}`) when [isAdvertisement] is set.
+  Future<ApiResult<CarDetailsModel>> getCarDetails(
+    String carId, {
+    bool isAdvertisement = false,
+  }) async {
     try {
-      final response = await _apiServices.getCarDetails(carId);
+      final response = isAdvertisement
+          ? await _apiServices.getAdvertisementDetails(carId)
+          : await _apiServices.getCarDetails(carId);
       return ApiResult.success(response);
     } catch (error) {
       return ApiResult.failure(ApiNetworkExceptions.getDioException(error));

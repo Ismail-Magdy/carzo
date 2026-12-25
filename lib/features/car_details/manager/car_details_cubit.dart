@@ -10,9 +10,15 @@ class CarDetailsCubit extends Cubit<CarDetailsState<CarDetailsModel>> {
   final CarDetailsRepo _carDetailsRepo;
   CarDetailsCubit(this._carDetailsRepo) : super(const CarDetailsState.idle());
 
-  Future<void> emitCarDetails(String carId) async {
+  Future<void> emitCarDetails(
+    String carId, {
+    bool isAdvertisement = false,
+  }) async {
     emit(const CarDetailsState.loading());
-    final data = await _carDetailsRepo.getCarDetails(carId);
+    final data = await _carDetailsRepo.getCarDetails(
+      carId,
+      isAdvertisement: isAdvertisement,
+    );
 
     data.when(
       success: (CarDetailsModel carDetails) {

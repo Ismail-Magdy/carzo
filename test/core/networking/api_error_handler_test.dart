@@ -56,5 +56,20 @@ void main() {
 
       expect(model.message, ApiErrors.defaultError);
     });
+
+    test('maps a redirect (e.g. an ISP page) to server unreachable', () {
+      final model = ErrorHandler.handle(
+        _dioError(DioExceptionType.badResponse, statusCode: 307, data: ''),
+      ).apiErrorModel;
+
+      expect(model.message, ApiErrors.serverUnreachableError);
+      expect(model.statusCode, ResponseCode.serverUnreachable);
+    });
+
+    test('messages are readable sentences, not keys', () {
+      final model = ErrorHandler.handle(Exception('boom')).apiErrorModel;
+
+      expect(model.message, 'Something went wrong. Please try again.');
+    });
   });
 }

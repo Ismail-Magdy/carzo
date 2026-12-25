@@ -15,6 +15,7 @@ enum DataSource {
   sendTimeout,
   cacheError,
   noInternetConnection,
+  serverUnreachable,
   defaultError,
 }
 
@@ -35,6 +36,7 @@ class ResponseCode {
   static const cacheError = -5;
   static const noInternetConnection = -6;
   static const defaultError = -7;
+  static const serverUnreachable = -8;
 }
 
 class ResponseMessage {
@@ -51,6 +53,7 @@ class ResponseMessage {
   static const sendTimeout = ApiErrors.timeoutError;
   static const cacheError = ApiErrors.cacheError;
   static const noInternetConnection = ApiErrors.noInternetError;
+  static const serverUnreachable = ApiErrors.serverUnreachableError;
   static const defaultError = ApiErrors.defaultError;
 }
 
@@ -93,6 +96,10 @@ extension DataSourceExtension on DataSource {
         ResponseCode.noInternetConnection,
         ResponseMessage.noInternetConnection,
       ),
+      DataSource.serverUnreachable: (
+        ResponseCode.serverUnreachable,
+        ResponseMessage.serverUnreachable,
+      ),
       DataSource.defaultError: (
         ResponseCode.defaultError,
         ResponseMessage.defaultError,
@@ -131,6 +138,12 @@ ApiErrorModel _handleError(DioException error) {
       final statusCode =
           error.response?.statusCode ?? ResponseCode.defaultError;
       final responseData = error.response?.data;
+
+      // A redirect means something between the app and the API (e.g. an
+      // ISP or captive portal) answered instead of the server.
+      if (statusCode >= 300 && statusCode < 400) {
+        return DataSource.serverUnreachable.getFailure();
+      }
 
       if (responseData != null && responseData is Map<String, dynamic>) {
         try {

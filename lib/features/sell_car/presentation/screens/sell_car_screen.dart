@@ -114,20 +114,21 @@ class _RecommendedRow extends StatelessWidget {
           height: 120.h,
           child: ListView.separated(
             scrollDirection: .horizontal,
-            physics: const BouncingScrollPhysics(),
-            padding: .symmetric(horizontal: 18.w),
+            // One full-width card per page.
+            physics: const PageScrollPhysics(parent: BouncingScrollPhysics()),
             itemCount: cars.length,
-            separatorBuilder: (_, _) => horizontalSpace(12),
+            // The card's own 18.w margins inset and separate the cards.
+            separatorBuilder: (_, _) => const SizedBox.shrink(),
             itemBuilder: (context, index) {
               final car = cars[index];
               final image = car.url
                   ?.map((u) => u.url)
                   .whereType<String>()
                   .firstOrNull;
-              // Wide enough for the 155.w image plus the text column; the
-              // next card still peeks in to show the row scrolls.
+              // Full width, as on Used Cars: the card's 155.w image leaves
+              // too little room for its text in anything narrower.
               return SizedBox(
-                width: MediaQuery.sizeOf(context).width * 0.88,
+                width: MediaQuery.sizeOf(context).width,
                 child: CustomCarListCard(
                   image: image ?? "",
                   title: car.carName ?? "Unknown",

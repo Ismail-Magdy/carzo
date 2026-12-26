@@ -20,10 +20,7 @@ class CarSellerRow extends StatelessWidget {
 
     return Row(
       children: [
-        SellerAvatar(
-          name: car.sellerName,
-          logoUrl: car.isUsed ? null : car.sellerLogo,
-        ),
+        SellerAvatar(name: car.sellerName, logoUrl: car.sellerLogo),
         horizontalSpace(10),
         Expanded(
           child: Text(

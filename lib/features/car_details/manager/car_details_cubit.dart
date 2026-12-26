@@ -12,11 +12,13 @@ class CarDetailsCubit extends Cubit<CarDetailsState<CarDetailsModel>> {
 
   Future<void> emitCarDetails(
     String carId, {
+    String status = "New",
     bool isAdvertisement = false,
   }) async {
     emit(const CarDetailsState.loading());
     final data = await _carDetailsRepo.getCarDetails(
       carId,
+      status: status,
       isAdvertisement: isAdvertisement,
     );
 

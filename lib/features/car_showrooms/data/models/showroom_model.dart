@@ -4,10 +4,8 @@ part 'showroom_model.g.dart';
 
 /// Item of `GET Dealership/GetAllDealership`.
 ///
-/// NOTE: the backend was unreachable while this was written, so the keys are
-/// inferred from the design (Three.pdf: logo, name, Location, Phone,
-/// WhatsApp, Facebook). Each field accepts a few likely key names (see
-/// [_aliases]); trim them to the real keys once the response is known.
+/// The API sends `pictureUrl`, `phone1..3`, `whatsApp1`, `branch1..3`
+/// (map links) and `facebook`; [_aliases] lists those first.
 @JsonSerializable(createToJson: false)
 class ShowroomModel {
   @JsonKey(readValue: _read, fromJson: _text)
@@ -42,13 +40,13 @@ class ShowroomModel {
   String? get whatsAppNumber => whatsApp ?? phone;
 
   static const Map<String, List<String>> _aliases = {
-    'id': ['dealershipId', 'id', 'showroomId'],
-    'name': ['dealershipName', 'name', 'showroomName'],
-    'logo': ['logo', 'logoUrl', 'image', 'imageUrl', 'url', 'photo'],
-    'phone': ['phone', 'phoneNumber', 'mobile', 'hotline'],
-    'whatsApp': ['whatsApp', 'whatsapp', 'whatsAppNumber', 'whatsappNumber'],
-    'location': ['location', 'locationUrl', 'address', 'mapUrl', 'map'],
-    'facebook': ['facebook', 'facebookUrl', 'faceBook', 'facebookLink'],
+    'id': ['id', 'dealershipId'],
+    'name': ['name', 'dealershipName'],
+    'logo': ['pictureUrl', 'logo'],
+    'phone': ['phone1', 'phone2', 'phone3', 'phone'],
+    'whatsApp': ['whatsApp1', 'whatsApp', 'phone1'],
+    'location': ['branch1', 'branch2', 'branch3', 'location'],
+    'facebook': ['facebook'],
   };
 
   static Object? _read(Map json, String key) {

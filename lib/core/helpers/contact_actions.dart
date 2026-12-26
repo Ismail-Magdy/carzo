@@ -20,7 +20,7 @@ class ContactActions {
       context,
       iconAsset: "assets/svgs/call.svg",
       header: header,
-      body: phoneNumber,
+      body: UrlLauncherHelper.normalizeLocalNumber(phoneNumber),
       launch: () => UrlLauncherHelper.callPhone(phoneNumber),
     );
   }
@@ -30,7 +30,7 @@ class ContactActions {
       context,
       iconAsset: "assets/svgs/Whatsapp.svg",
       header: "WhatsApp",
-      body: phoneNumber,
+      body: UrlLauncherHelper.normalizeLocalNumber(phoneNumber),
       launch: () => UrlLauncherHelper.openWhatsApp(phoneNumber),
     );
   }

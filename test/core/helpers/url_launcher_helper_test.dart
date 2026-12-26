@@ -30,6 +30,34 @@ void main() {
         '201119884000',
       );
     });
+
+    test('adds the country code to a mobile sent without its 0', () {
+      expect(
+        UrlLauncherHelper.normalizeWhatsAppNumber('1119884000'),
+        '201119884000',
+      );
+    });
+  });
+
+  group('UrlLauncherHelper.normalizeLocalNumber', () {
+    test('restores the 0 the API drops from mobiles', () {
+      expect(
+        UrlLauncherHelper.normalizeLocalNumber('1119884000'),
+        '01119884000',
+      );
+    });
+
+    test('keeps hotlines and full numbers', () {
+      expect(UrlLauncherHelper.normalizeLocalNumber('19792'), '19792');
+      expect(
+        UrlLauncherHelper.normalizeLocalNumber('01119884000'),
+        '01119884000',
+      );
+      expect(
+        UrlLauncherHelper.normalizeLocalNumber('+201119884000'),
+        '+201119884000',
+      );
+    });
   });
 
   test('openUrl rejects a link without a scheme', () async {

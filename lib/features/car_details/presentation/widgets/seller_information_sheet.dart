@@ -48,7 +48,7 @@ class SellerInformationSheet extends StatelessWidget {
               children: [
                 SellerAvatar(
                   name: car.sellerName,
-                  logoUrl: car.isUsed ? null : car.sellerLogo,
+                  logoUrl: car.sellerLogo,
                   size: 48,
                 ),
                 horizontalSpace(12),

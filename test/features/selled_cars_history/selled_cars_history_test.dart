@@ -56,14 +56,15 @@ class _FakeAdsRepo extends AdvertisementsRepo {
 
 class _RecordingCarDetailsRepo extends CarDetailsRepo {
   _RecordingCarDetailsRepo() : super(ApiServices(Dio()));
-  final List<(String, bool)> calls = [];
+  final List<(String, String, bool)> calls = [];
 
   @override
   Future<ApiResult<CarDetailsModel>> getCarDetails(
     String carId, {
+    String status = "New",
     bool isAdvertisement = false,
   }) async {
-    calls.add((carId, isAdvertisement));
+    calls.add((carId, status, isAdvertisement));
     return const ApiResult.success(CarDetailsModel());
   }
 }
@@ -74,18 +75,30 @@ List<AdvertisementModel>? _ads(MyAdvertisementsCubit cubit) =>
 void main() {
   group('AdvertisementModel.fromJson', () {
     test('reads the advertisement keys and the first photo', () {
+      // As `GET Advertisement/my-advertisements` returns an item.
       final ad = AdvertisementModel.fromJson({
-        'advertisementId': 7,
+        'id': 7,
+        'carId': 1956727334,
+        'image': {'url': 'https://example.com/a.jpg'},
         'brand': 'Geely',
         'model': 'FJ Cruiser',
         'price': 750000,
-        'images': ['https://example.com/a.jpg', 'https://example.com/b.jpg'],
+        'contactInfo': '01236512541',
       });
 
       expect(ad.id, '7');
+      expect(ad.carId, '1956727334');
+      expect(ad.hasCar, isTrue);
       expect(ad.title, 'Geely FJ Cruiser');
       expect(ad.price, '750000');
       expect(ad.image, 'https://example.com/a.jpg');
+    });
+
+    test('old ads have no car (carId 0)', () {
+      expect(
+        AdvertisementModel.fromJson({'id': 2, 'carId': 0}).hasCar,
+        isFalse,
+      );
     });
 
     test('prefers the car name; falls back to Unknown', () {
@@ -161,9 +174,9 @@ void main() {
     final cubit = CarDetailsCubit(repo);
 
     await cubit.emitCarDetails('7', isAdvertisement: true);
-    await cubit.emitCarDetails('12');
+    await cubit.emitCarDetails('12', status: 'Used');
 
-    expect(repo.calls, [('7', true), ('12', false)]);
+    expect(repo.calls, [('7', 'New', true), ('12', 'Used', false)]);
   });
 
   group('SelledCarsHistoryScreen', () {

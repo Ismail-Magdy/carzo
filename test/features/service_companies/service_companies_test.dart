@@ -63,12 +63,14 @@ void main() {
   group('CompanyModel.fromJson', () {
     test('reads the company keys', () {
       final company = CompanyModel.fromJson({
-        'companyId': 4,
-        'companyName': 'Bupa Egypt',
-        'logoUrl': 'https://example.com/bupa.png',
+        // As `GET Companies/GetAllInsurance` returns it.
+        'id': 4,
+        'pictureUrl': 'https://example.com/bupa.png',
+        'name': 'Bupa Egypt',
         'description': 'Health and car insurance.',
-        'hotline': 16816,
-        'locationUrl': 'https://maps.app.goo.gl/x',
+        'phone': '16816',
+        'location': 'https://maps.app.goo.gl/x',
+        'whatsApp': '1001644451',
       });
 
       expect(company.id, '4');
@@ -81,8 +83,9 @@ void main() {
 
     test('call and WhatsApp numbers fall back to the phone', () {
       final company = CompanyModel.fromJson({
+        // Rescue companies send phone1..3.
         'name': 'Top Care',
-        'phoneNumber': '0100',
+        'phone1': '0100',
         'whatsApp': '',
       });
 

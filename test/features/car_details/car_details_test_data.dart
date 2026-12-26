@@ -5,58 +5,69 @@ import 'package:carzo/features/car_details/data/models/car_details_model.dart';
 import 'package:carzo/features/car_details/data/repos/car_details_repo.dart';
 import 'package:dio/dio.dart';
 
-/// A new car as the design shows it (Two.pdf), using the same key style as
-/// the existing car list responses.
+/// A new car as `GET Car/New/{id}` returns it (features nested under
+/// `specifications`), with the values the design shows (Two.pdf).
 const Map<String, dynamic> newCarJson = {
-  'carId': 12,
+  'id': 12,
   'carName': 'Tesla Model S',
-  'description': null,
-  'status': 'Available',
-  'condition': 'New',
+  'status': 'New',
   'price': 3211000,
-  'brandName': 'Tesla',
-  'modelName': 'Model S',
-  'manufactureYear': 2024,
-  'litersPer100Km': 12.0,
-  'transmissionType': 'Automatic',
-  'engineCapacity': 0,
-  'maxSpeed': 250,
-  'carFuel': 'Electric',
-  'originCountry': 'USA',
-  'assemblyCountry': 'USA',
-  'horsesNumber': 670,
-  'seatsNumber': 5,
-  'carAcceleration': 3.1,
-  'drivetrain': 'AWD',
-  'trunkCapacity': 793,
-  'groundClearance': 140,
-  'overallHeight': 1445,
-  'overallLength': 4970,
-  'totalWidth': 1964,
-  'color': 'Red',
+  'condition': 'Available',
   'dealershipName': 'Four Brothers',
-  'dealershipPhone': '+201119884000',
-  'dealershipLocation': 'https://maps.app.goo.gl/6SJQndPZsFakWKtE9',
+  'brand': 'Tesla',
+  'model': 'Model S',
+  'specifications': {
+    'gears': 1,
+    'year': 2024,
+    'fuelEfficiency': 12.0,
+    'topSpeed': 250,
+    'originCountry': 'USA',
+    'assemblyCountry': 'USA',
+    'acceleration': 3.1,
+    'length': 4970,
+    'width': 1964,
+    'height': 1445,
+    'groundClearance': 140,
+    'trunkSize': 793,
+    'seats': 5,
+    'drivetrain': 'AWD',
+    'engineCapacity': 0,
+    'fuel': 'Electric',
+    'horsePower': 670,
+    'transmission': 'Automatic',
+    'color': 'Red',
+  },
   'url': [],
+  'phone': '+201119884000',
+  'location': 'https://maps.app.goo.gl/6SJQndPZsFakWKtE9',
+  'isInFav': false,
+  'dealershipImg': null,
 };
 
-/// A personal ad as the design shows it (Six.pdf).
+/// A personal ad as `GET Car/Used/{id}` returns it (Six.pdf): the short
+/// feature list, the seller's user name and no dealership picture.
 const Map<String, dynamic> usedCarJson = {
-  'carId': 30,
+  'id': 30,
   'carName': 'Geely FJ Cruiser',
-  'description': 'Geely 2024 26,000 km completely factory',
-  'status': 'Available',
-  'condition': 'Used',
+  'status': 'Used',
   'price': 750000,
-  'carBrand': 'Geely',
-  'carModel': 'FJ Cruiser',
-  'year': 2024,
-  'kilometers': 26000,
-  'transmission': 'Automatic',
-  'fuelType': 'Petrol',
-  'color': 'Red',
-  'userName': 'ahmed_hany',
-  'phoneNumber': '01119884000',
+  'condition': 'Available',
+  'dealershipName': 'ahmed_hany',
+  'brand': 'Geely',
+  'model': 'FJ Cruiser',
+  'specifications': {
+    'fuel': 'Petrol',
+    'transmission': 'Automatic',
+    'color': 'Red',
+    'year': 2024,
+    'description': 'Geely 2024 26,000 km completely factory',
+    'mileage': 26000,
+  },
+  'url': [],
+  'phone': '01119884000',
+  'location': null,
+  'isInFav': false,
+  'dealershipImg': null,
 };
 
 class FakeCarDetailsRepo extends CarDetailsRepo {
@@ -64,13 +75,16 @@ class FakeCarDetailsRepo extends CarDetailsRepo {
 
   final ApiResult<CarDetailsModel> result;
   final List<String> requestedIds = [];
+  final List<String> requestedStatuses = [];
 
   @override
   Future<ApiResult<CarDetailsModel>> getCarDetails(
     String carId, {
+    String status = "New",
     bool isAdvertisement = false,
   }) async {
     requestedIds.add(carId);
+    requestedStatuses.add(status);
     return result;
   }
 }

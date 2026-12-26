@@ -19,6 +19,7 @@ class CustomCarCard extends StatelessWidget {
     required this.onTap,
     required this.itemId,
     this.condition,
+    this.status,
     this.typeIconAsset = "assets/svgs/car_status.svg",
   });
 
@@ -32,6 +33,9 @@ class CustomCarCard extends StatelessWidget {
 
   /// Condition saved with the favorite; defaults to [type].
   final String? condition;
+
+  /// `New` or `Used` (saved with a favorite).
+  final String? status;
 
   /// Icon of the [type] row (condition by default, a star for ratings).
   final String typeIconAsset;
@@ -99,6 +103,7 @@ class CustomCarCard extends StatelessWidget {
                       dealershipName: location,
                       price: int.tryParse(price) ?? 0,
                       imageUrl: image,
+                      status: status,
                     ),
                   ),
                   //

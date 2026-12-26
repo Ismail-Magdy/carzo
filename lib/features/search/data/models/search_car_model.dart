@@ -7,6 +7,7 @@ class SearchCarModel {
   const SearchCarModel({
     this.carId,
     this.carName,
+    this.status,
     this.condition,
     this.dealershipName,
     this.price,
@@ -15,6 +16,9 @@ class SearchCarModel {
 
   final int? carId;
   final String? carName;
+
+  /// `New` or `Used` (Car Details loads `Car/{status}/{id}`).
+  final String? status;
   final String? condition;
   final String? dealershipName;
   final int? price;
@@ -23,6 +27,7 @@ class SearchCarModel {
   factory SearchCarModel.fromAllCars(AllCarsModel car) => SearchCarModel(
     carId: car.carId,
     carName: car.carName,
+    status: car.status,
     condition: car.condition,
     dealershipName: car.dealershipName,
     price: car.price,
@@ -32,6 +37,7 @@ class SearchCarModel {
   factory SearchCarModel.fromCarBrand(CarBrandModel car) => SearchCarModel(
     carId: car.carId,
     carName: car.carName,
+    status: car.status,
     condition: car.condition,
     dealershipName: car.dealershipName,
     price: car.price,

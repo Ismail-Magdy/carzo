@@ -1,10 +1,9 @@
 import 'package:dio/dio.dart';
 
-/// Body of `POST Advertisement/create` (multipart).
-///
-/// NOTE: the backend was unreachable while this was written, so the field
-/// names are inferred from the form labels (Five.pdf). ASP.NET binds form
-/// fields case-insensitively; adjust [fieldNames] once the API is known.
+/// Body of `POST Advertisement/create` (multipart), with the field names
+/// from the API's Swagger. Required there: brand, model, Price,
+/// ContactInfo, SellerEmail and TypeOfPlan. The API has no City field, so
+/// city and location are sent together as Location.
 class SellPersonalCarRequest {
   const SellPersonalCarRequest({
     required this.brand,
@@ -19,6 +18,7 @@ class SellPersonalCarRequest {
     required this.city,
     required this.location,
     required this.phoneNumber,
+    required this.sellerEmail,
     required this.imagePaths,
   });
 
@@ -35,26 +35,34 @@ class SellPersonalCarRequest {
   final String location;
   final String phoneNumber;
 
+  /// The logged-in user's e-mail (required by the API).
+  final String sellerEmail;
+
   /// Local paths of the picked photos (1 to 5).
   final List<String> imagePaths;
 
   /// Form field name of the photos.
-  static const String imagesField = "Images";
+  static const String imagesField = "Image";
+
+  /// The form has no plan picker; ads are listed on the weekly plan.
+  static const String plan = "Weekly";
 
   /// Text fields as sent, keyed by form field name.
   Map<String, String> get fieldNames => {
-    "Brand": brand,
-    "Model": model,
-    "Year": "$year",
-    "Kilometers": "$kilometers",
-    "TransmissionType": transmissionType,
-    "Fuel": fuel,
+    "brand": brand,
+    "model": model,
+    "ManufacturingYear": "$year",
+    "Mileage": "$kilometers",
+    "Transmission": transmissionType,
+    "FuelType": fuel,
     "Color": color,
     "Description": description,
     "Price": "$price",
-    "City": city,
-    "Location": location,
-    "PhoneNumber": phoneNumber,
+    "Location": [city, location].where((p) => p.isNotEmpty).join(" - "),
+    "ContactInfo": phoneNumber,
+    "SellerEmail": sellerEmail,
+    "TypeOfPlan": plan,
+    "PriceOfPlan": plan,
   };
 
   /// Builds the multipart body; the photos are read from disk.

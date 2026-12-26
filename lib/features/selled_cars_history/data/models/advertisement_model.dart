@@ -1,17 +1,19 @@
+import 'package:carzo/core/networking/api_constants.dart';
 import 'package:json_annotation/json_annotation.dart';
 
 part 'advertisement_model.g.dart';
 
-/// Item of `GET Advertisement/my-advertisements`.
-///
-/// NOTE: the backend was unreachable while this was written, so the keys are
-/// inferred from the design (Six.pdf: photo, name, price) and the Sell
-/// Personal Car form. Each field accepts a few likely key names (see
-/// [_aliases]); trim them to the real keys once known.
+/// Item of `GET Advertisement/my-advertisements`
+/// (`{id, carId, image: {url}, brand, model, price, contactInfo}`).
+/// [_aliases] lists the API's key first, then older fallbacks.
 @JsonSerializable(createToJson: false)
 class AdvertisementModel {
   @JsonKey(readValue: _read, fromJson: _text)
   final String? id;
+
+  /// The car behind the ad (`Car/Used/{carId}`); `0` on old ads.
+  @JsonKey(readValue: _read, fromJson: _text)
+  final String? carId;
   @JsonKey(readValue: _read, fromJson: _text)
   final String? carName;
   @JsonKey(readValue: _read, fromJson: _text)
@@ -25,6 +27,7 @@ class AdvertisementModel {
 
   const AdvertisementModel({
     this.id,
+    this.carId,
     this.carName,
     this.brand,
     this.model,
@@ -35,6 +38,9 @@ class AdvertisementModel {
   factory AdvertisementModel.fromJson(Map<String, dynamic> json) =>
       _$AdvertisementModelFromJson(json);
 
+  /// Whether the ad points at a car (old ads have `carId` 0).
+  bool get hasCar => carId != null && carId != "0";
+
   /// "Geely FJ Cruiser": the car name, else brand and model.
   String get title {
     if (carName != null) return carName!;
@@ -43,12 +49,13 @@ class AdvertisementModel {
   }
 
   static const Map<String, List<String>> _aliases = {
-    'id': ['advertisementId', 'id', 'adId', 'carId'],
+    'id': ['id', 'advertisementId'],
+    'carId': ['carId'],
     'carName': ['carName', 'title', 'name'],
     'brand': ['brand', 'brandName'],
     'model': ['model', 'carModel'],
     'price': ['price'],
-    'image': ['images', 'url', 'imageUrls', 'image', 'imageUrl', 'photos'],
+    'image': ['image', 'images', 'url', 'imageUrl'],
   };
 
   static Object? _read(Map json, String key) {
@@ -64,6 +71,6 @@ class AdvertisementModel {
     if (value is List) value = value.isEmpty ? null : value.first;
     if (value is Map) value = value['url'] ?? value['imageUrl'];
     final text = value?.toString().trim();
-    return text == null || text.isEmpty ? null : text;
+    return text == null || text.isEmpty ? null : ApiConstants.absoluteUrl(text);
   }
 }

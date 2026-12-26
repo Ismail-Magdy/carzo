@@ -47,8 +47,11 @@ abstract class ApiServices {
   );
 
   /// Get Car Details
-  @GET("${ApiConstants.apiCarsDetails}/{id}")
-  Future<CarDetailsModel> getCarDetails(@Path("id") String carId);
+  @GET("${ApiConstants.apiCarsDetails}/{status}/{id}")
+  Future<CarDetailsModel> getCarDetails(
+    @Path("status") String status,
+    @Path("id") String carId,
+  );
 
   /// Get New Cars (an empty brand name returns every brand)
   @GET("${ApiConstants.apiNewCars}{brandName}")

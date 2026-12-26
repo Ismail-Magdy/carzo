@@ -9,12 +9,15 @@ class AdvertisementsRepo {
 
   AdvertisementsRepo(this._apiServices);
 
-  /// The logged-in user's advertisements.
+  /// The logged-in user's advertisements. The API answers 404 ("No
+  /// advertisements found for this user.") instead of an empty list.
   Future<ApiResult<List<AdvertisementModel>>> getMyAdvertisements() async {
     try {
       return ApiResult.success(await _apiServices.getMyAdvertisements());
     } catch (error) {
-      return ApiResult.failure(ApiNetworkExceptions.getDioException(error));
+      final failure = ApiNetworkExceptions.getDioException(error);
+      if (failure.statusCode == 404) return const ApiResult.success([]);
+      return ApiResult.failure(failure);
     }
   }
 

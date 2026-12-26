@@ -54,8 +54,9 @@ class UsedCarsScreen extends StatelessWidget {
                                 location: car.dealershipName ?? "Unknown",
                                 price: car.price?.toString() ?? "N/A",
                                 itemId: car.carId.toString(),
+                                status: car.status,
                                 onTap: () {
-                                  carDetailsStatus = car.condition ?? "Used";
+                                  carDetailsStatus = car.status ?? "Used";
                                   carDetailsId = car.carId.toString();
                                   context.pushNamed(Routes.carDetailsScreen);
                                 },

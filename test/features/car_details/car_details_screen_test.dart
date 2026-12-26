@@ -107,10 +107,7 @@ void main() {
   testWidgets('hides contact options the seller did not provide', (
     tester,
   ) async {
-    await _pumpScreen(
-      tester,
-      successResult({...newCarJson, 'dealershipLocation': null}),
-    );
+    await _pumpScreen(tester, successResult({...newCarJson, 'location': null}));
 
     await tester.scrollUntilVisible(
       find.text('Buy Now'),

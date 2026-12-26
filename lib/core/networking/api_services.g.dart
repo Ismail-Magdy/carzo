@@ -169,7 +169,7 @@ class _ApiServices implements ApiServices {
   }
 
   @override
-  Future<CarDetailsModel> getCarDetails(String carId) async {
+  Future<CarDetailsModel> getCarDetails(String status, String carId) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};
@@ -178,7 +178,7 @@ class _ApiServices implements ApiServices {
       Options(method: 'GET', headers: _headers, extra: _extra)
           .compose(
             _dio.options,
-            'Car/${carId}',
+            'Car/${status}/${carId}',
             queryParameters: queryParameters,
             data: _data,
           )

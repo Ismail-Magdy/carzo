@@ -15,6 +15,7 @@ class CustomFavoriteButton extends StatelessWidget {
     required this.dealershipName,
     required this.price,
     required this.imageUrl,
+    this.status,
   });
 
   final String itemId;
@@ -23,6 +24,9 @@ class CustomFavoriteButton extends StatelessWidget {
   final String dealershipName;
   final int price;
   final String imageUrl;
+
+  /// `New` or `Used`, kept so Favorite can open the car's details.
+  final String? status;
 
   @override
   Widget build(BuildContext context) {
@@ -36,6 +40,7 @@ class CustomFavoriteButton extends StatelessWidget {
             final car = FavoriteCarModel(
               carId: int.tryParse(itemId),
               carName: name,
+              status: status,
               condition: condition,
               dealershipName: dealershipName,
               price: price,

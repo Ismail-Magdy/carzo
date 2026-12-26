@@ -73,19 +73,24 @@ void _phoneSurface(WidgetTester tester) {
 void main() {
   group('ShowroomModel.fromJson', () {
     test('reads the dealership keys', () {
+      // As `GET Dealership/GetAllDealership` returns it.
       final showroom = ShowroomModel.fromJson({
-        'dealershipId': 3,
-        'dealershipName': 'Auto Stad',
-        'logo': 'https://example.com/autostad.png',
-        'phoneNumber': '01033665821',
-        'locationUrl': 'https://maps.app.goo.gl/x',
-        'facebookUrl': 'https://facebook.com/autostad',
+        'id': 106278694,
+        'pictureUrl': 'https://example.com/autostad.png',
+        'branch1': 'https://maps.app.goo.gl/x',
+        'branch2': null,
+        'name': 'Auto Stad',
+        'phone1': '1033665821',
+        'phone2': 1033665821,
+        'whatsApp1': 1033665822,
+        'facebook': 'https://facebook.com/autostad',
       });
 
-      expect(showroom.id, '3');
+      expect(showroom.id, '106278694');
       expect(showroom.name, 'Auto Stad');
       expect(showroom.logo, 'https://example.com/autostad.png');
-      expect(showroom.phone, '01033665821');
+      expect(showroom.phone, '1033665821');
+      expect(showroom.whatsAppNumber, '1033665822');
       expect(showroom.location, 'https://maps.app.goo.gl/x');
       expect(showroom.facebook, 'https://facebook.com/autostad');
     });
@@ -94,11 +99,9 @@ void main() {
       final showroom = ShowroomModel.fromJson({
         'id': '7',
         'name': 'Soltan Auto',
-        'phone': '0100',
+        'phone1': '0100',
         'facebook': '  ',
-        'image': [
-          {'url': 'https://example.com/soltan.png'},
-        ],
+        'pictureUrl': 'https://example.com/soltan.png',
       });
 
       expect(showroom.whatsAppNumber, '0100');

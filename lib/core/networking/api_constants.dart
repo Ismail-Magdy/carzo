@@ -22,6 +22,13 @@ class ApiConstants {
 
   static const String apiLogin = "Account/login";
   static const String apiSignup = "Account/register";
+
+  /// Some responses link images relative to the server
+  /// (`/images/...`); this makes them absolute.
+  static String absoluteUrl(String url) {
+    if (!url.startsWith('/')) return url;
+    return '${Uri.parse(baseUrl).origin}$url';
+  }
 }
 
 class ApiErrors {

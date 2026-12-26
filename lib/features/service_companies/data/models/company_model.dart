@@ -4,10 +4,8 @@ part 'company_model.g.dart';
 
 /// Item of the Insurance, Maintenance and Rescue company lists.
 ///
-/// NOTE: the backend was unreachable while this was written, so the keys are
-/// inferred from the design (Three.pdf: logo, name, description, Hotline or
-/// Phone Number, WhatsApp, Location). Each field accepts a few likely key
-/// names (see [_aliases]); trim them to the real keys once known.
+/// The API sends `pictureUrl`, `name`, `description`, `phone` (rescue:
+/// `phone1..3`), `whatsApp` and `location`; [_aliases] lists those first.
 @JsonSerializable(createToJson: false)
 class CompanyModel {
   @JsonKey(readValue: _read, fromJson: _text)
@@ -48,14 +46,14 @@ class CompanyModel {
   String? get whatsAppNumber => whatsApp ?? phone;
 
   static const Map<String, List<String>> _aliases = {
-    'id': ['id', 'companyId'],
-    'name': ['name', 'companyName'],
-    'logo': ['logo', 'logoUrl', 'image', 'imageUrl', 'url', 'photo'],
-    'description': ['description', 'desc', 'about', 'details'],
-    'hotline': ['hotline', 'hotLine', 'hotlineNumber'],
-    'phone': ['phone', 'phoneNumber', 'mobile'],
-    'whatsApp': ['whatsApp', 'whatsapp', 'whatsAppNumber', 'whatsappNumber'],
-    'location': ['location', 'locationUrl', 'address', 'mapUrl', 'map'],
+    'id': ['id'],
+    'name': ['name'],
+    'logo': ['pictureUrl', 'logo'],
+    'description': ['description'],
+    'hotline': ['hotline'],
+    'phone': ['phone', 'phone1', 'phone2', 'phone3'],
+    'whatsApp': ['whatsApp'],
+    'location': ['location'],
   };
 
   static Object? _read(Map json, String key) {

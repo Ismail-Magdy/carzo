@@ -57,12 +57,13 @@ class SelledCarsHistoryScreen extends StatelessWidget {
   }
 
   void _open(BuildContext context, AdvertisementModel ad) {
-    // Personal advertisements are used cars with the seller's initials.
+    // Personal advertisements are used cars: open the car behind the ad
+    // (full details), or the ad itself when it has none.
     carDetailsStatus = "Used";
-    carDetailsId = ad.id ?? "";
+    carDetailsId = (ad.hasCar ? ad.carId : ad.id) ?? "";
     context.pushNamed(
       Routes.carDetailsScreen,
-      arguments: CarDetailsSource.advertisement,
+      arguments: ad.hasCar ? null : CarDetailsSource.advertisement,
     );
   }
 

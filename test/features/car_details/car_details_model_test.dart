@@ -15,7 +15,7 @@ void main() {
       expect(car.description, isNull);
       expect(car.price, '3211000');
       expect(car.brand, 'Tesla');
-      expect(car.litersPer100Km, '12.0');
+      expect(car.litersPer100Km, '12'); // 12.0 shown as a whole number
       expect(car.horsePower, '670');
       expect(car.acceleration, '3.1');
       expect(car.sellerName, 'Four Brothers');
@@ -25,7 +25,7 @@ void main() {
       expect(car.isUsed, isFalse);
     });
 
-    test('accepts alternative key names', () {
+    test('reads a used car from its nested specifications', () {
       final car = CarDetailsModel.fromJson(usedCarJson);
 
       expect(car.brand, 'Geely');
@@ -36,6 +36,33 @@ void main() {
       expect(car.fuelType, 'Petrol');
       expect(car.sellerName, 'ahmed_hany');
       expect(car.sellerPhone, '01119884000');
+      expect(car.sellerWhatsApp, '01119884000');
+      expect(car.description, startsWith('Geely 2024'));
+      expect(car.isUsed, isTrue);
+    });
+
+    test('reads a personal ad (`Advertisement/{id}`) as a used car', () {
+      final car = CarDetailsModel.fromJson({
+        'url': [
+          {'url': '/images/advertisementImg/1.webp'},
+        ],
+        'brand': 'Kia',
+        'model': 'Pegas',
+        'address': 'https://maps.app.goo.gl/x',
+        'contactInfo': '01248522013',
+        'priceOfCar': 450000,
+        'yearOfManufacture': 2022,
+        'kilometers': 60000,
+      });
+
+      expect(car.images, [
+        'http://arabytak.runasp.net/images/advertisementImg/1.webp',
+      ]);
+      expect(car.price, '450000');
+      expect(car.manufactureYear, '2022');
+      expect(car.drivenKilometers, '60000');
+      expect(car.sellerPhone, '01248522013');
+      expect(car.sellerLocation, 'https://maps.app.goo.gl/x');
       expect(car.isUsed, isTrue);
     });
 

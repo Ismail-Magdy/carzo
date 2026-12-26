@@ -22,11 +22,22 @@ Future<String?> showBrandPickerSheet(BuildContext context, {String? selected}) {
           final brand = CarBrands.names[index];
           final isSelected = brand == selected;
           return ListTile(
-            leading: Image.asset(
-              CarBrands.logoAsset(brand),
-              width: 30.r,
-              height: 30.r,
-              errorBuilder: (_, _, _) => const Icon(Icons.directions_car),
+            // The brand logos are white: show them on the primary color.
+            leading: Container(
+              width: 36.r,
+              height: 36.r,
+              padding: .all(5.r),
+              decoration: const BoxDecoration(
+                color: AppColors.primaryColor,
+                shape: .circle,
+              ),
+              child: Image.asset(
+                CarBrands.logoAsset(brand),
+                errorBuilder: (_, _, _) => const Icon(
+                  Icons.directions_car,
+                  color: AppColors.whiteColor,
+                ),
+              ),
             ),
             title: Text(brand, style: AppFonts.font14DarkRegular),
             trailing: isSelected

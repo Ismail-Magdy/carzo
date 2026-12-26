@@ -1,17 +1,15 @@
+import 'package:carzo/core/networking/api_constants.dart';
 import 'package:json_annotation/json_annotation.dart';
 
 part 'car_details_model.g.dart';
 
-/// Response of `GET Car/{id}`.
+/// Response of `GET Car/{status}/{id}` (status is `New` or `Used`).
 ///
-/// NOTE: the backend was unreachable while this was written, so the JSON keys
-/// are inferred from the design (Two.pdf / Six.pdf). To stay robust until the
-/// real shape is confirmed:
-/// - every field is nullable and the UI shows "N/A" for missing values;
-/// - each field accepts a few likely key names (see [_aliases]), and seller
-///   fields may also be nested under `dealership` or `seller`;
-/// - numbers and strings are both accepted and kept as display text.
-/// Once the real response is known, trim [_aliases] to the actual keys.
+/// The car's features come nested under `specifications`; new cars carry the
+/// full list, used cars a short one (fuel, transmission, color, year,
+/// description, mileage). Every field is nullable and the UI shows "N/A" for
+/// missing values; numbers and strings are both kept as display text.
+/// [_aliases] lists the API's key first, then older fallbacks.
 @JsonSerializable(createToJson: false)
 class CarDetailsModel {
   @JsonKey(readValue: _read, fromJson: _int)
@@ -125,44 +123,49 @@ class CarDetailsModel {
   factory CarDetailsModel.fromJson(Map<String, dynamic> json) =>
       _$CarDetailsModelFromJson(json);
 
-  /// Used cars (personal ads) show the short feature list and the seller's
-  /// initials instead of a dealership logo (Six.pdf).
-  bool get isUsed => condition?.trim().toLowerCase() == 'used';
+  /// Used cars show the short feature list (Six.pdf); `status` is
+  /// `New` or `Used` (`condition` is availability, e.g. `Available`).
+  /// Personal advertisements (`Advertisement/{id}`) have no status but
+  /// carry the used-car fields.
+  bool get isUsed =>
+      status?.trim().toLowerCase() == 'used' ||
+      (status == null && drivenKilometers != null);
 
   /// Candidate JSON keys per field, most likely first.
   static const Map<String, List<String>> _aliases = {
-    'carId': ['carId', 'id'],
+    'carId': ['id', 'carId'],
     'carName': ['carName', 'name'],
     'description': ['description'],
     'status': ['status'],
     'condition': ['condition'],
-    'price': ['price'],
+    'price': ['price', 'priceOfCar'],
     'brand': ['brandName', 'carBrand', 'brand'],
     'model': ['modelName', 'carModel', 'model'],
-    'manufactureYear': ['manufactureYear', 'year', 'modelYear'],
-    'litersPer100Km': ['litersPer100Km', 'liters', 'fuelConsumption'],
-    'drivenKilometers': ['drivenKilometers', 'kilometers', 'mileage'],
-    'transmissionType': ['transmissionType', 'transmission'],
+    'manufactureYear': ['year', 'manufactureYear', 'yearOfManufacture'],
+    'litersPer100Km': ['fuelEfficiency', 'litersPer100Km'],
+    'drivenKilometers': ['mileage', 'kilometers', 'drivenKilometers'],
+    'transmissionType': ['transmission', 'transmissionType'],
     'engineCapacity': ['engineCapacity'],
-    'maxSpeed': ['maxSpeed', 'topSpeed'],
-    'fuelType': ['carFuel', 'fuelType', 'fuel'],
+    'maxSpeed': ['topSpeed', 'maxSpeed'],
+    'fuelType': ['fuel', 'fuelType'],
     'originCountry': ['originCountry', 'countryOfOrigin'],
     'assemblyCountry': ['assemblyCountry', 'countryOfAssembly'],
-    'horsePower': ['horsesNumber', 'horsePower', 'horsepower'],
-    'seatsNumber': ['seatsNumber', 'seatNumbers', 'seats'],
-    'acceleration': ['carAcceleration', 'acceleration'],
-    'drivetrain': ['drivetrain', 'driveTrain', 'traction'],
-    'trunkCapacity': ['trunkCapacity'],
+    'horsePower': ['horsePower'],
+    'seatsNumber': ['seats', 'seatsNumber'],
+    'acceleration': ['acceleration'],
+    'drivetrain': ['drivetrain'],
+    'trunkCapacity': ['trunkSize', 'trunkCapacity'],
     'groundClearance': ['groundClearance'],
-    'overallHeight': ['overallHeight', 'height'],
-    'overallLength': ['overallLength', 'length'],
-    'totalWidth': ['totalWidth', 'width'],
-    'color': ['color', 'colour'],
+    'overallHeight': ['height', 'overallHeight'],
+    'overallLength': ['length', 'overallLength'],
+    'totalWidth': ['width', 'totalWidth'],
+    'color': ['color'],
     'sellerName': ['dealershipName', 'sellerName', 'userName', 'name'],
-    'sellerLogo': ['dealershipLogo', 'logo', 'pictureUrl', 'imageUrl'],
-    'sellerPhone': ['dealershipPhone', 'phoneNumber', 'phone'],
-    'sellerWhatsApp': ['dealershipWhatsApp', 'whatsApp', 'whatsapp'],
-    'sellerLocation': ['dealershipLocation', 'location', 'locationUrl'],
+    'sellerLogo': ['dealershipImg', 'dealershipLogo', 'pictureUrl'],
+    'sellerPhone': ['phone', 'contactInfo', 'phoneNumber'],
+    // The API has no separate WhatsApp number; the phone is used for both.
+    'sellerWhatsApp': ['whatsApp', 'phone', 'contactInfo'],
+    'sellerLocation': ['location', 'address'],
     'images': ['url', 'images', 'pictures', 'pictureUrls'],
   };
 
@@ -188,7 +191,13 @@ class CarDetailsModel {
       }
       return _firstNonNull(json, candidates.where((c) => c != 'name'));
     }
-    return _firstNonNull(json, candidates);
+    // Features: the root first, then the nested `specifications`.
+    final value = _firstNonNull(json, candidates);
+    if (value != null) return value;
+    final specifications = json['specifications'];
+    return specifications is Map
+        ? _firstNonNull(specifications, candidates)
+        : null;
   }
 
   static Object? _firstNonNull(Map json, Iterable<String> keys) {
@@ -201,6 +210,10 @@ class CarDetailsModel {
 
   static String? _text(Object? value) {
     if (value == null) return null;
+    // The API sends whole numbers as doubles (720000.0): show 720000.
+    if (value is double && value == value.truncateToDouble()) {
+      return value.toInt().toString();
+    }
     final text = value.toString().trim();
     return text.isEmpty ? null : text;
   }
@@ -218,6 +231,7 @@ class CarDetailsModel {
         .map((item) => item is Map ? item['url'] : item)
         .map(_text)
         .whereType<String>()
+        .map(ApiConstants.absoluteUrl)
         .toList();
   }
 }

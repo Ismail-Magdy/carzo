@@ -9,19 +9,24 @@ class CarDetailsRepo {
 
   CarDetailsRepo(this._apiServices);
 
-  /// A car (`Car/{id}`), or a personal advertisement
-  /// (`Advertisement/{id}`) when [isAdvertisement] is set.
+  /// A car (`Car/{status}/{id}`, status `New` or `Used`), or a personal
+  /// advertisement (`Advertisement/{id}`) when [isAdvertisement] is set.
   Future<ApiResult<CarDetailsModel>> getCarDetails(
     String carId, {
+    String status = "New",
     bool isAdvertisement = false,
   }) async {
     try {
       final response = isAdvertisement
           ? await _apiServices.getAdvertisementDetails(carId)
-          : await _apiServices.getCarDetails(carId);
+          : await _apiServices.getCarDetails(_status(status), carId);
       return ApiResult.success(response);
     } catch (error) {
       return ApiResult.failure(ApiNetworkExceptions.getDioException(error));
     }
   }
+
+  /// The API's path segment: `Used` for used cars, otherwise `New`.
+  static String _status(String status) =>
+      status.trim().toLowerCase() == "used" ? "Used" : "New";
 }

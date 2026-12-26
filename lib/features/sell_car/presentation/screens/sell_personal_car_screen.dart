@@ -3,6 +3,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:image_picker/image_picker.dart';
+import '../../../../core/helpers/constants.dart';
+import '../../../../core/helpers/shared_pref_helper.dart';
 import '../../../../core/helpers/spacing.dart';
 import '../../../../core/themes/app_colors.dart';
 import '../../../../core/themes/app_fonts.dart';
@@ -118,6 +120,7 @@ class _SellPersonalCarScreenState extends State<SellPersonalCarScreen> {
         city: _city.text.trim(),
         location: _location.text.trim(),
         phoneNumber: _phone.text.trim(),
+        sellerEmail: SharedPrefHelper.getString(SharedPrefKeys.userEmail),
         imagePaths: [for (final image in _images) image.path],
       ),
     );

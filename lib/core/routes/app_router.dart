@@ -139,7 +139,11 @@ class AppRouter {
         return MaterialPageRoute(
           builder: (_) => BlocProvider<CarDetailsCubit>(
             create: (context) => getIt<CarDetailsCubit>()
-              ..emitCarDetails(carDetailsId, isAdvertisement: isAdvertisement),
+              ..emitCarDetails(
+                carDetailsId,
+                status: carDetailsStatus,
+                isAdvertisement: isAdvertisement,
+              ),
             child: const CarDetailsScreen(),
           ),
         );

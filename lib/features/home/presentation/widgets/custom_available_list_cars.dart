@@ -42,8 +42,9 @@ class CustomAvailableListCars extends StatelessWidget {
                   location: car.dealershipName ?? "Unknown",
                   price: car.price?.toString() ?? "N/A",
                   itemId: car.carId?.toString() ?? "",
+                  status: car.status,
                   onTap: () {
-                    carDetailsStatus = car.condition ?? "Unknown";
+                    carDetailsStatus = car.status ?? "New";
                     carDetailsId = car.carId.toString();
                     // Navigate to car details screen
                     context.pushNamed(Routes.carDetailsScreen);

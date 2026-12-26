@@ -72,14 +72,20 @@ class _BrandChip extends StatelessWidget {
           ),
           child: Row(
             children: [
-              // Logo
+              // Logo: brand logos are white (shown on the primary color, as
+              // on the Brands screen); the colored "all cars" logo on white.
               Container(
                 width: 40.r,
                 height: 40.r,
                 padding: .all(6.r),
-                decoration: const BoxDecoration(
-                  color: AppColors.whiteColor,
+                decoration: BoxDecoration(
+                  color: brand == CarBrands.all
+                      ? AppColors.whiteColor
+                      : AppColors.primaryColor,
                   shape: .circle,
+                  border: isSelected
+                      ? .all(color: AppColors.whiteColor, width: 1.5)
+                      : null,
                 ),
                 child: Image.asset(
                   CarBrands.logoAsset(brand),

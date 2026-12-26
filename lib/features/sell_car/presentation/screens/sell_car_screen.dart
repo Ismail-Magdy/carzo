@@ -124,8 +124,10 @@ class _RecommendedRow extends StatelessWidget {
                   ?.map((u) => u.url)
                   .whereType<String>()
                   .firstOrNull;
+              // Wide enough for the 155.w image plus the text column; the
+              // next card still peeks in to show the row scrolls.
               return SizedBox(
-                width: MediaQuery.sizeOf(context).width * 0.82,
+                width: MediaQuery.sizeOf(context).width * 0.88,
                 child: CustomCarListCard(
                   image: image ?? "",
                   title: car.carName ?? "Unknown",
@@ -135,8 +137,9 @@ class _RecommendedRow extends StatelessWidget {
                   location: car.dealershipName ?? "Unknown",
                   price: car.price?.toString() ?? "N/A",
                   itemId: car.carId?.toString() ?? "",
+                  status: car.status,
                   onTap: () {
-                    carDetailsStatus = car.condition ?? "New";
+                    carDetailsStatus = car.status ?? "New";
                     carDetailsId = car.carId.toString();
                     context.pushNamed(Routes.carDetailsScreen);
                   },

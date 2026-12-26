@@ -9,6 +9,7 @@ part of 'advertisement_model.dart';
 AdvertisementModel _$AdvertisementModelFromJson(Map<String, dynamic> json) =>
     AdvertisementModel(
       id: AdvertisementModel._text(AdvertisementModel._read(json, 'id')),
+      carId: AdvertisementModel._text(AdvertisementModel._read(json, 'carId')),
       carName: AdvertisementModel._text(
         AdvertisementModel._read(json, 'carName'),
       ),

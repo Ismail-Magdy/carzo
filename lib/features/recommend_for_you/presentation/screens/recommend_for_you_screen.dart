@@ -57,9 +57,10 @@ class RecommendForYouScreen extends StatelessWidget {
                                 location: car.dealershipName ?? "Unknown",
                                 price: car.price?.toString() ?? "N/A",
                                 itemId: car.carId.toString(),
+                                status: car.status,
                                 // on Tap
                                 onTap: () {
-                                  carDetailsStatus = car.condition ?? "Unknown";
+                                  carDetailsStatus = car.status ?? "New";
                                   carDetailsId = car.carId.toString();
                                   // Navigate to Car Details Screen
                                   context.pushNamed(Routes.carDetailsScreen);

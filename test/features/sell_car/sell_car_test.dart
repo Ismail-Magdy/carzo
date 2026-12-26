@@ -1,6 +1,8 @@
 import 'dart:async';
 import 'dart:io';
 
+import 'package:carzo/core/di/dependency_injection.dart';
+import 'package:carzo/core/helpers/constants.dart';
 import 'package:carzo/core/networking/api_error_model.dart';
 import 'package:carzo/core/networking/api_result.dart';
 import 'package:carzo/core/networking/api_services.dart';
@@ -22,6 +24,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 SellPersonalCarRequest _request({List<String> imagePaths = const []}) =>
     SellPersonalCarRequest(
@@ -37,6 +40,7 @@ SellPersonalCarRequest _request({List<String> imagePaths = const []}) =>
       city: 'Cairo',
       location: 'https://maps.app.goo.gl/BhbYgz3fLxxT1Bbf7',
       phoneNumber: '01286200613',
+      sellerEmail: 'seller@example.com',
       imagePaths: imagePaths,
     );
 
@@ -81,20 +85,22 @@ Widget _app(Widget home) => ScreenUtilInit(
 
 void main() {
   group('SellPersonalCarRequest', () {
-    test('sends every form field by name', () {
+    test('sends every form field by its API name', () {
       expect(_request().fieldNames, {
-        'Brand': 'Geely',
-        'Model': 'FJ Cruiser',
-        'Year': '2024',
-        'Kilometers': '26000',
-        'TransmissionType': 'Automatic',
-        'Fuel': 'Petrol',
+        'brand': 'Geely',
+        'model': 'FJ Cruiser',
+        'ManufacturingYear': '2024',
+        'Mileage': '26000',
+        'Transmission': 'Automatic',
+        'FuelType': 'Petrol',
         'Color': 'Red',
         'Description': 'Excellent condition.',
         'Price': '750000',
-        'City': 'Cairo',
-        'Location': 'https://maps.app.goo.gl/BhbYgz3fLxxT1Bbf7',
-        'PhoneNumber': '01286200613',
+        'Location': 'Cairo - https://maps.app.goo.gl/BhbYgz3fLxxT1Bbf7',
+        'ContactInfo': '01286200613',
+        'SellerEmail': 'seller@example.com',
+        'TypeOfPlan': 'Weekly',
+        'PriceOfPlan': 'Weekly',
       });
     });
 
@@ -118,7 +124,7 @@ void main() {
         'back.jpg',
       ]);
       expect(
-        form.fields.any((f) => f.key == 'Brand' && f.value == 'Geely'),
+        form.fields.any((f) => f.key == 'brand' && f.value == 'Geely'),
         isTrue,
       );
     });
@@ -258,6 +264,17 @@ void main() {
     late _FakeSellRepo repo;
     late int picked;
 
+    // The form sends the logged-in user's e-mail.
+    setUp(() async {
+      SharedPreferences.setMockInitialValues({
+        SharedPrefKeys.userEmail: 'seller@example.com',
+      });
+      getIt.registerSingleton<SharedPreferences>(
+        await SharedPreferences.getInstance(),
+      );
+    });
+    tearDown(() => getIt.unregister<SharedPreferences>());
+
     /// Pushes the form from a hub page, so popping back can be checked.
     Future<void> pumpForm(
       WidgetTester tester, {
@@ -387,6 +404,7 @@ void main() {
       expect(sent.year, 2024);
       expect(sent.price, 750000);
       expect(sent.phoneNumber, '01286200613');
+      expect(sent.sellerEmail, 'seller@example.com');
       expect(sent.imagePaths, ['/fake/car_0.jpg', '/fake/car_1.jpg']);
 
       expect(find.text('Sell Car Success'), findsOneWidget);

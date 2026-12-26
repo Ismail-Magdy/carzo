@@ -10,7 +10,7 @@ class UrlLauncherHelper {
 
   /// Opens the dialer with [phoneNumber] filled in.
   static Future<bool> callPhone(String phoneNumber) {
-    return _launch(Uri(scheme: 'tel', path: phoneNumber.trim()));
+    return _launch(Uri(scheme: 'tel', path: normalizeLocalNumber(phoneNumber)));
   }
 
   /// Opens a WhatsApp chat with [phoneNumber].
@@ -42,13 +42,29 @@ class UrlLauncherHelper {
   /// Converts a local Egyptian number to the international digits-only
   /// format WhatsApp expects: `01119884000` / `+20 111 988 4000` →
   /// `201119884000`. Numbers already in international form are kept.
+  /// The API also sends mobiles without the leading 0 (`1119884000`).
   @visibleForTesting
   static String normalizeWhatsAppNumber(String phoneNumber) {
     var digits = phoneNumber.replaceAll(RegExp(r'\D'), '');
     if (digits.startsWith('00')) digits = digits.substring(2);
+    if (_isMobileWithoutZero(digits)) digits = '0$digits';
     if (digits.startsWith('0')) digits = '20${digits.substring(1)}';
     return digits;
   }
+
+  /// Restores the leading 0 the API drops from Egyptian mobiles
+  /// (`1119884000` → `01119884000`); other numbers (hotlines such as
+  /// `19792`, international numbers) are kept as they are.
+  static String normalizeLocalNumber(String phoneNumber) {
+    final trimmed = phoneNumber.trim();
+    final digits = trimmed.replaceAll(RegExp(r'\D'), '');
+    return _isMobileWithoutZero(digits) && digits == trimmed
+        ? '0$digits'
+        : trimmed;
+  }
+
+  static bool _isMobileWithoutZero(String digits) =>
+      digits.length == 10 && digits.startsWith('1');
 
   static Future<bool> _launch(Uri uri) async {
     try {

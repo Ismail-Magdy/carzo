@@ -70,6 +70,10 @@ class AdvertisementModel {
   static String? _text(Object? value) {
     if (value is List) value = value.isEmpty ? null : value.first;
     if (value is Map) value = value['url'] ?? value['imageUrl'];
+    // The API sends whole numbers as doubles (3100000.0): show 3100000.
+    if (value is double && value == value.truncateToDouble()) {
+      value = value.toInt();
+    }
     final text = value?.toString().trim();
     return text == null || text.isEmpty ? null : ApiConstants.absoluteUrl(text);
   }

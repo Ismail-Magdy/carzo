@@ -82,7 +82,7 @@ void main() {
         'image': {'url': 'https://example.com/a.jpg'},
         'brand': 'Geely',
         'model': 'FJ Cruiser',
-        'price': 750000,
+        'price': 750000.0,
         'contactInfo': '01236512541',
       });
 

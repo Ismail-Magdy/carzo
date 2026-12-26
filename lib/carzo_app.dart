@@ -48,6 +48,12 @@ class CarzoApp extends StatelessWidget {
             initialRoute: isLoggedIn
                 ? Routes.rootScreen
                 : Routes.getStartedScreen,
+            // Start on that one screen only: by default Flutter also stacks a
+            // "/" route under a "/name" initial route, and Back then showed
+            // "No Page Found For This /" instead of leaving the app.
+            onGenerateInitialRoutes: (initialRoute) => [
+              appRouter.generateRoute(RouteSettings(name: initialRoute))!,
+            ],
           ),
         ),
       ),
